@@ -9,11 +9,12 @@
 - Mac v2.4.0 Release Notes: https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.4.0
 - iOS Public TestFlight (100% Free Beta, v2.7.0): https://testflight.apple.com/join/YtPqT7DB
 - Open-Source Self-Hosted Relay (MIT, Go + $0 Cloudflare Workers): https://github.com/wangyanshang/tapdesk-relay
-- Live Free Global Overseas Relay (Cloudflare Workers Edge): wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/ (health: https://tapdesk-relay.oldphoto-cloudflare.workers.dev/health)
+- Built-in Global Edge Relay: Zero-config, zero-account end-to-end encrypted 5G relay enabled by default in TapDesk Mac Companion and iOS
 - Security Architecture Whitepaper: https://wangyanshang.github.io/tapdesk/security/
 - Privacy Policy: https://wangyanshang.github.io/tapdesk/privacy/
 - Terms of Service: https://wangyanshang.github.io/tapdesk/terms/
-- Support: https://github.com/wangyanshang/tapdesk-relay/issues
+- Support & Setup Guide: https://wangyanshang.github.io/tapdesk/support/
+- Support Issue Tracker: https://github.com/wangyanshang/tapdesk-relay/issues
 - Private Security Disclosure: https://github.com/wangyanshang/tapdesk-relay/security/advisories/new
 
 ## Key Architecture Facts

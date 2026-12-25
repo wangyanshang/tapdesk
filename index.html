@@ -68,6 +68,7 @@
           <a href="./security/">Security</a>
           <a href="./privacy/">Privacy</a>
           <a href="./terms/">Terms</a>
+          <a href="./support/">Support</a>
         </nav>
 
         <div class="theme-switcher" role="group" aria-label="Theme switcher">
@@ -307,7 +308,7 @@
             <div class="section-kicker">Open Source &middot; MIT License</div>
             <h2>Use our free global relay or self-host your own for $0.</h2>
             <p class="section-sub" style="margin-bottom: 14px;">
-              <strong>Live Free Global Relay (Cloudflare Workers Edge):</strong> paste <code class="inline-code">wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/</code> into TapDesk Mac Companion v2.4.0 (<strong>Details &rarr; Built-in 5G Relay</strong>) to test zero-knowledge 5G immediately (<a href="https://tapdesk-relay.oldphoto-cloudflare.workers.dev/health" target="_blank" rel="noopener noreferrer">live /health</a>). TapDesk iOS 2.7.0 now also supports configuring your Cloudflare Workers or self-hosted <code class="inline-code">https://</code>/<code class="inline-code">wss://</code> relay directly in <strong>Settings</strong> and <strong>6-digit pairing</strong>.
+              <strong>Built-in Global Edge Relay (Zero-Config, Zero-Account):</strong> Enabled out of the box in TapDesk Mac Companion and iOS—pair with a 6-digit code over 5G with zero server setup. You can also configure any custom <code class="inline-code">https://</code>/<code class="inline-code">wss://</code> relay directly in <strong>Details &rarr; Built-in 5G Relay</strong> and iOS <strong>Settings</strong>.
             </p>
             <p class="section-sub" style="margin-bottom: 18px;">
               Prefer to run your own? Deploy <code class="inline-code">tapdesk-relay</code> free on <strong>Cloudflare Workers (SQLite Hibernatable Durable Objects — no credit card, 0ms cold start)</strong> or on your own Docker host in one command.
@@ -324,10 +325,7 @@
 
           <div class="code-box">
             <button type="button" class="copy-btn" data-copy-target="self-host-cmd">Copy</button>
-            <pre id="self-host-cmd"><code># Live Free Global Relay (paste in Mac Companion v2.4.0 or iOS v2.7.0 Settings):
-wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/
-
-# Or deploy your own $0 Cloudflare Workers relay (no card):
+            <pre id="self-host-cmd"><code># Deploy your own $0 Cloudflare Workers relay (no card):
 git clone https://github.com/wangyanshang/tapdesk-relay.git
 cd tapdesk-relay/cloudflare &amp;&amp; npm install
 npx wrangler login &amp;&amp; npx wrangler deploy
@@ -413,6 +411,7 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
           <a href="./security/">Security Whitepaper</a>
           <a href="./privacy/">Privacy Policy</a>
           <a href="./terms/">Terms of Service</a>
+          <a href="./support/">Support</a>
         </nav>
       </div>
 

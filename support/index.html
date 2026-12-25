@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Support &amp; Setup Guide — TapDesk</title>
+  <meta name="description" content="TapDesk setup and troubleshooting guide: Mac and Windows companion installation, macOS Screen Recording and Accessibility permissions, built-in Global Edge Relay, MIT self-hosted relay, and FAQ.">
+  <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/support/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="TapDesk Home">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">TapDesk</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="../">Home</a>
+          <a href="../security/">Security</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../terms/">Terms</a>
+          <a href="./" class="active">Support</a>
+        </nav>
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-theme-set="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container-narrow">
+      <a class="back-link" href="../">&larr; Back to TapDesk</a>
+      <h1>Support &amp; Setup Guide</h1>
+      <p class="doc-meta">macOS 14+ &middot; iOS &amp; iPadOS &middot; Zero-Account Setup &middot; Open-Source Support via GitHub Issues</p>
+    </div>
+  </section>
+
+  <main class="container-narrow doc-body">
+    <article class="card" id="install">
+      <h2>1. Installing TapDesk Companion</h2>
+      <p>
+        TapDesk pairs your iPhone or iPad with a lightweight native companion running on your computer. No user account or cloud sign-in is required.
+      </p>
+      <ul>
+        <li><strong>macOS Companion (macOS 14+, Apple Silicon &amp; Intel Universal):</strong> Download the Apple Notarized Universal <code class="inline-code">.dmg</code> from <a href="https://github.com/wangyanshang/tapdesk-relay/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, drag TapDesk into <code class="inline-code">/Applications</code>, and launch it. Click the menu bar icon to view your 6-digit pairing code or QR code.</li>
+        <li><strong>Windows Companion (Experimental Beta, Windows 10/11 x64 &amp; ARM64):</strong> Download the standalone companion archive from the same GitHub Releases page, extract it to a local folder, and run the companion binary. Because the experimental Windows build is not yet EV code-signed, Windows SmartScreen may ask for confirmation on first launch.</li>
+        <li><strong>Pairing from iPhone / iPad:</strong> Open TapDesk on iOS, tap <strong>Add Computer</strong>, and either enter the rolling 6-digit code (works over local Wi-Fi or 5G) or scan the zero-password QR code. Pairing exchanges a 256-bit key only—never your computer login password.</li>
+      </ul>
+    </article>
+
+    <article class="card" id="permissions">
+      <h2>2. macOS Permissions (Screen Recording &amp; Accessibility)</h2>
+      <p>
+        macOS protects screen pixels and input injection with explicit user-granted privacy controls. Granting these permissions takes less than a minute:
+      </p>
+      <ol>
+        <li><strong>Screen Recording (for live window &amp; display streaming):</strong> Open <strong>System Settings &rarr; Privacy &amp; Security &rarr; Screen &amp; System Audio Recording</strong>, enable <strong>TapDesk</strong>, and restart the companion if macOS prompts you.</li>
+        <li><strong>Accessibility (for pointer, keyboard, shortcuts, and smart window reflow):</strong> Open <strong>System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</strong> and toggle <strong>TapDesk</strong> on.</li>
+        <li><strong>Screen Sharing (optional native VNC :5900 fallback):</strong> Open <strong>System Settings &rarr; General &rarr; Sharing</strong> and turn on <strong>Screen Sharing</strong> if you also use native RFB desktop sessions.</li>
+        <li><strong>Local Network (iOS):</strong> When prompted on iPhone or iPad, allow <strong>Local Network</strong> access so TapDesk can discover your Mac automatically over Bonjour/mDNS.</li>
+      </ol>
+      <p style="margin-top: 10px;">
+        The Mac Companion menu bar popover displays real-time status badges for Screen Recording, Accessibility, and Screen Sharing, with one-click buttons to jump directly to the relevant System Settings pane.
+      </p>
+    </article>
+
+    <article class="card" id="relay">
+      <h2>3. Built-in Global Edge Relay &amp; Self-Hosted MIT Relay</h2>
+      <p>
+        On home or office Wi-Fi (or Tailscale <code class="inline-code">100.x</code>), TapDesk connects directly peer-to-peer with zero relay involvement. When you are away on cellular/5G, you have two zero-knowledge options:
+      </p>
+      <ul>
+        <li><strong>Built-in Global Edge Relay (Zero-Config, Zero-Account):</strong> Enabled by default in the Mac Companion. It establishes an end-to-end encrypted <code class="inline-code">MT3E</code> tunnel (ephemeral Curve25519 + AES-256-GCM) so the relay only forwards opaque ciphertext—never your screen, keystrokes, or keys.</li>
+        <li><strong>Self-Host Your Own MIT Open-Source Relay ($0 Cloudflare Workers or Docker):</strong> Audit or run the full <code class="inline-code">tapdesk-relay</code> server yourself under the MIT License with zero vendor lock-in.</li>
+      </ul>
+      <div class="code-box" style="margin-top: 12px;">
+        <button type="button" class="copy-btn" data-copy-target="support-relay-cmd">Copy</button>
+        <pre id="support-relay-cmd"><code># Option A: Deploy free on Cloudflare Workers (no credit card required)
+git clone https://github.com/wangyanshang/tapdesk-relay.git
+cd tapdesk-relay/cloudflare &amp;&amp; npm install
+npx wrangler login &amp;&amp; npx wrangler deploy
+
+# Option B: Self-host with Docker Compose
+git clone https://github.com/wangyanshang/tapdesk-relay.git
+cd tapdesk-relay &amp;&amp; docker compose up -d</code></pre>
+      </div>
+      <p style="margin-top: 12px;">
+        Once deployed, paste your <code class="inline-code">https://</code> or <code class="inline-code">wss://</code> relay endpoint into <strong>Details &rarr; Built-in 5G Relay</strong> in the Mac Companion and in iOS <strong>Settings</strong>.
+      </p>
+    </article>
+
+    <article class="card" id="troubleshooting">
+      <h2>4. Troubleshooting FAQ</h2>
+      <ul>
+        <li><strong>Black screen or "Permission Required" banner:</strong> Verify both <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong> are enabled for TapDesk in macOS System Settings. After updating the app, toggle the checkbox off and back on if macOS invalidated the previous code-signature entry.</li>
+        <li><strong>Mac sleeps or disconnects when the lid closes:</strong> Enable <strong>Keep-Awake</strong> in the Mac Companion menu bar popover while plugged into power. After wake or Wi-Fi/hotspot switches, the companion automatically refreshes network interfaces and re-registers with Global Edge Relay within seconds.</li>
+        <li><strong>Local Wi-Fi discovery or LAN connection blocked by firewall:</strong> Ensure macOS Firewall (<strong>System Settings &rarr; Network &rarr; Firewall</strong>) allows incoming connections for TapDesk. TapDesk listens only on private LAN/Tailscale/loopback interfaces on companion port <code class="inline-code">5910</code> (and optional Screen Sharing <code class="inline-code">5900</code>); public non-LAN IPs are rejected before reading the first byte.</li>
+        <li><strong>6-digit pairing code rejected or temporarily locked:</strong> Pairing codes rotate every 60 seconds (with a 10-second grace window). After 5 consecutive failed attempts, a 60-second anti-brute-force cooldown applies automatically. Click <strong>Refresh</strong> on Mac to generate a fresh code once the cooldown completes.</li>
+        <li><strong>Unpairing or rotating keys:</strong> Click <strong>Rotate Pairing Key</strong> in the Mac Companion Details window to immediately invalidate all previously paired devices and generate a fresh 256-bit key in macOS Keychain.</li>
+      </ul>
+    </article>
+
+    <article class="card" id="contact">
+      <h2>5. Get Help &amp; Report Issues</h2>
+      <p>
+        Need assistance, want to request a feature, or spotted a bug? Our support tracker is open and publicly searchable with no account lock-in beyond GitHub:
+      </p>
+      <ul>
+        <li><strong>General Support, Setup Questions &amp; Bug Reports:</strong> <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a> (please include your macOS version, iOS version, and connection mode: LAN, Tailscale, or Global Edge Relay).</li>
+        <li><strong>Security Vulnerabilities:</strong> Report privately via <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Private Security Advisories</a>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top" style="border-bottom: none; padding-bottom: 0;">
+      <div class="footer-copy">&copy; 2026 TapDesk &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">Support (GitHub Issues)</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">Report Security Issue</a></div>
+      <nav class="footer-links">
+        <a href="../">Home</a>
+        <a href="../security/">Security</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
