@@ -1,0 +1,23 @@
+# TapDesk
+
+> Native iOS and macOS remote desktop control over local Wi-Fi, Tailscale, or a zero-knowledge open-source 5G relay. No accounts, no telemetry, no plaintext passwords over the wire.
+
+## Primary Links
+- Website: https://wangyanshang.github.io/tapdesk/
+- Mac Companion v2.3.1 (Apple Notarized Universal DMG): https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/TapDesk-Mac-2.3.1.dmg
+- Mac v2.3.1 SHA-256 Checksum: bdd2081663abbb47162105a7d93aaf15cabad51980dd34271c133955d31ac53b
+- iOS Public TestFlight (100% Free Beta): https://testflight.apple.com/join/YtPqT7DB
+- Open-Source Self-Hosted Relay (MIT, Go + $0 Cloudflare Workers): https://github.com/wangyanshang/tapdesk-relay
+- Security Architecture Whitepaper: https://wangyanshang.github.io/tapdesk/security/
+- Privacy Policy: https://wangyanshang.github.io/tapdesk/privacy/
+- Terms of Service: https://wangyanshang.github.io/tapdesk/terms/
+- Support: https://github.com/wangyanshang/tapdesk-relay/issues
+- Private Security Disclosure: https://github.com/wangyanshang/tapdesk-relay/security/advisories/new
+
+## Key Architecture Facts
+- **Mac Companion v2.3.1 (Universal x86_64 + arm64, macOS 14+, Apple Notarized Developer ID):** Uses native macOS Screen Sharing (RFB :5900) and a lightweight encrypted companion service (:5910) with near-0% idle CPU. Supports custom and self-hosted `tapdesk-relay` URLs.
+- **Zero-Knowledge Encryption (`MT3E` & `MTP2`):** 6-digit rolling pairing codes and QR pairing exchange a 256-bit `sharedKey` locally using Curve25519 ECDH + HKDF-SHA256 + AES-256-GCM. Remote 5G tunnels perform an 84-byte mutually authenticated ephemeral Curve25519 handshake with strict monotonic sequence numbers. The relay only forwards opaque binary ciphertext frames.
+- **Zero Accounts & Zero Password Collection:** Pairing QR codes and 6-digit codes never contain desktop passwords. Optional Face ID autofill stores credentials strictly in local iOS Keychain.
+- **Pricing Model:**
+  - Free Forever: Unlimited local Wi-Fi (Bonjour/mDNS), Tailscale 100.x direct access, and self-hosted open-source `tapdesk-relay` (Docker Compose or $0 Cloudflare Workers Free Plan with no credit card). iOS TestFlight beta is 100% free.
+  - TapDesk Pro (Managed Cloud Relay, via App Store In-App Purchase at launch): $9.99/year or $19.99–$29.99 Lifetime ($14.99 Launch Early Bird) with fair-use limits (2.5 MiB/s per tunnel, up to 4 concurrent tunnels per host).

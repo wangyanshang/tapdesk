@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Zero-Knowledge Security Whitepaper — TapDesk</title>
+  <meta name="description" content="TapDesk MT3E and MTP2 cryptographic whitepaper: ephemeral Curve25519 ECDH, HKDF-SHA256, AES-256-GCM zero-knowledge ciphertext forwarding, and open-source relay verification.">
+  <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/security/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="TapDesk Home">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">TapDesk</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="../">Home</a>
+          <a href="./" class="active">Security</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../terms/">Terms</a>
+          <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-theme-set="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container-narrow">
+      <a class="back-link" href="../">&larr; Back to TapDesk</a>
+      <h1>Zero-Knowledge Security Whitepaper</h1>
+      <p class="doc-meta">Protocol: MT3E &amp; MTP2 (Relay Protocol v3.0.0) &middot; Open-Source Relay: <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">github.com/wangyanshang/tapdesk-relay</a></p>
+    </div>
+  </section>
+
+  <main class="container-narrow doc-body">
+    <article class="card">
+      <h2>1. Design Goal: Blind Ciphertext Forwarding</h2>
+      <p>
+        Remote desktop tools are high-trust software. TapDesk is engineered so that you never need to trust a relay server with your screen, keystrokes, clipboard, or login credentials—whether you self-host on Docker, deploy free on Cloudflare Workers, or use a managed relay.
+      </p>
+      <ul>
+        <li><strong>Local Direct First:</strong> On local Wi-Fi or Tailscale, traffic flows directly between your phone and Mac with zero relay involvement.</li>
+        <li><strong>Zero-Knowledge 5G Relay:</strong> When traversing NAT over cellular/5G, <code class="inline-code">tapdesk-relay</code> acts strictly as a stateless RAM-only WebSocket rendezvous and binary ciphertext forwarder.</li>
+        <li><strong>Verifiable Code:</strong> Both the Go relay server and the Cloudflare Workers Durable Objects implementation are published under the MIT License at <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">wangyanshang/tapdesk-relay</a>.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>2. Key Hierarchy &amp; Domain Separation</h2>
+      <p>
+        Each Mac companion generates a 256-bit random <code class="inline-code">sharedKey</code> stored in macOS Keychain. That key is transferred once during local QR or 6-digit pairing and stored in iOS Keychain. It never crosses any relay in plaintext.
+      </p>
+      <div class="code-box" style="margin-top: 12px;">
+        <pre><code># 1. Relay Rendezvous Auth Token (one-way; cannot recover sharedKey)
+hostAuthToken = Base64Std(SHA-256(sharedKey || "MacTap-Relay-HostAuth-v3"))
+
+# 2. Anonymous 6-Digit Pairing Slot (rotates every 60s, 10s grace window)
+pairSlotHash  = Base64URL_NoPad(SHA-256("MacTap-CodeSlot-v3:" || sixDigitCode))</code></pre>
+      </div>
+      <p style="margin-top: 12px;">
+        On the relay, token verification uses double constant-time comparison on both SHA-256 digests and raw bytes. Pairing slots are rate-limited to 10 attempts per minute per IP on the relay plus a 5-failure 60-second lockout on the Mac companion.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>3. MT3E Tunnel Handshake &amp; Framing (PFS)</h2>
+      <p>
+        Every 5G tunnel establishes fresh per-session encryption keys directly between iPhone and Mac after the relay signals <code class="inline-code">tunnel.ready</code>:
+      </p>
+      <ol>
+        <li><strong>ClientHello (84 bytes):</strong> <code class="inline-code">["MT3E"][16B clientNonce][32B clientEphemeralPub][32B HMAC-SHA256 clientTag]</code></li>
+        <li><strong>ServerHello (84 bytes):</strong> <code class="inline-code">["MT3E"][16B serverNonce][32B serverEphemeralPub][32B HMAC-SHA256 serverTag]</code></li>
+        <li><strong>Directional HKDF-SHA256 Key Derivation:</strong> Combines <code class="inline-code">X25519(ephemeralPriv, peerPub) || sharedKey</code> with salt <code class="inline-code">clientNonce || serverNonce</code> into separate 256-bit <code class="inline-code">c2sKey</code> and <code class="inline-code">s2cKey</code> keys.</li>
+        <li><strong>Authenticated Binary Frames:</strong> Each chunk is sealed with AES-256-GCM as <code class="inline-code">[8B big-endian seq][ciphertext][16B GCM tag]</code> using nonce <code class="inline-code">("C2S\0" | "S2C\0") || seq</code> and <code class="inline-code">seq</code> as AAD. Strict monotonic sequence verification terminates the tunnel on any replay, drop, reorder, or bit-flip.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h2>4. Visibility &amp; Threat Model Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset / Data</th>
+              <th>Visible to Relay?</th>
+              <th>Protection Mechanism</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Screen pixels, clicks, keystrokes</td>
+              <td><strong>No</strong></td>
+              <td>MT3E ephemeral Curve25519 + AES-256-GCM end-to-end tunnel</td>
+            </tr>
+            <tr>
+              <td>macOS username &amp; login password</td>
+              <td><strong>No</strong></td>
+              <td>Never included in pairing QR/codes; optional autofill stays in iOS Keychain behind Face ID</td>
+            </tr>
+            <tr>
+              <td>256-bit <code class="inline-code">sharedKey</code></td>
+              <td><strong>No</strong></td>
+              <td>Stored only in device Keychains; relay only sees one-way <code class="inline-code">hostAuthToken</code></td>
+            </tr>
+            <tr>
+              <td>Bulk LAN file transfers (<code class="inline-code">MTF1</code>)</td>
+              <td><strong>No</strong></td>
+              <td>Explicitly blocked on relay tunnels by <code class="inline-code">CompanionTunnelPrefixGate</code> (LAN/Tailscale only)</td>
+            </tr>
+            <tr>
+              <td>Host UUID &amp; encrypted byte counts</td>
+              <td>Yes (volatile state only)</td>
+              <td>Required for WebSocket routing &amp; fair-use enforcement; zero payload logging</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>5. Responsible Vulnerability Disclosure</h2>
+      <p>
+        If you discover a cryptographic, protocol, or implementation issue in TapDesk or <code class="inline-code">tapdesk-relay</code>, please report it privately via <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer"><strong>GitHub Private Security Advisories</strong></a>. We acknowledge reports within 48 hours.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top" style="border-bottom: none; padding-bottom: 0;">
+      <div class="footer-copy">&copy; 2026 TapDesk &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">Private Security Disclosure</a></div>
+      <nav class="footer-links">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>TapDesk — Zero-Knowledge Mac Remote Control Over LAN, Tailscale, or 5G</title>
+  <meta name="description" content="Control your Mac from iPhone over local Wi-Fi, Tailscale, or an open-source zero-knowledge 5G relay. Apple Notarized Mac Universal DMG v2.3.1, Curve25519 + AES-256-GCM encryption, zero accounts, zero telemetry.">
+  <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TapDesk">
+  <meta property="og:title" content="TapDesk — Zero-Knowledge Mac Remote Control Over LAN, Tailscale, or 5G">
+  <meta property="og:description" content="Native iOS &amp; macOS remote desktop with Apple Notarized Mac Companion v2.3.1, Curve25519 + AES-256-GCM encryption, Touch Aim Loupe, Face ID Keychain autofill, and an MIT open-source self-hostable relay.">
+  <meta property="og:url" content="https://wangyanshang.github.io/tapdesk/">
+  <meta property="og:image" content="https://wangyanshang.github.io/tapdesk/og-tapdesk.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TapDesk — Zero-Knowledge Mac Remote Control">
+  <meta name="twitter:description" content="Control your Mac from iPhone over LAN, Tailscale, or your own $0 Cloudflare Workers / Docker zero-knowledge relay.">
+  <meta name="twitter:image" content="https://wangyanshang.github.io/tapdesk/og-tapdesk.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TapDesk",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS, iPadOS, macOS 14+",
+    "softwareVersion": "Mac Companion 2.3.1 (Apple Notarized)",
+    "url": "https://wangyanshang.github.io/tapdesk/",
+    "downloadUrl": "https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/TapDesk-Mac-2.3.1.dmg",
+    "installUrl": "https://testflight.apple.com/join/YtPqT7DB",
+    "image": "https://wangyanshang.github.io/tapdesk/og-tapdesk.png",
+    "description": "Zero-knowledge encrypted remote control for Mac from iPhone over LAN, Tailscale, or an open-source self-hosted 5G relay.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "description": "Free forever for LAN, Tailscale, and self-hosted open-source relay (Docker or $0 Cloudflare Workers Free Plan). iOS TestFlight public beta is 100% free."
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TapDesk",
+      "url": "https://wangyanshang.github.io/tapdesk/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" aria-label="TapDesk Home">
+        <img class="brand-icon" src="./favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">TapDesk</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#how-it-works">Architecture</a>
+          <a href="#self-host">Self-Host Relay</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./security/">Security</a>
+          <a href="./privacy/">Privacy</a>
+          <a href="./terms/">Terms</a>
+        </nav>
+
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-theme-set="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Apple Notarized Developer ID &middot; Zero-Knowledge E2EE &middot; Open-Source Relay
+          </div>
+          <h1>Control your Mac from iPhone—without trusting a cloud server.</h1>
+          <p class="hero-lead">
+            TapDesk pairs your iPhone and Mac with native macOS Screen Sharing, Touch Aim Loupe precision, and Face ID Keychain autofill. Connect directly over local Wi-Fi, Tailscale, or an MIT-licensed zero-knowledge 5G relay you can audit or deploy free on Cloudflare Workers or Docker.
+          </p>
+
+          <div class="cta-grid">
+            <a class="btn btn-primary" href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/TapDesk-Mac-2.3.1.dmg">
+              Download Mac v2.3.1 Notarized DMG
+            </a>
+            <a class="btn btn-secondary" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
+              Join iOS Public TestFlight
+            </a>
+            <a class="btn btn-subtle" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">
+              Open-Source Relay (GitHub)
+            </a>
+            <a class="btn btn-subtle" href="./security/">
+              Zero-Knowledge Whitepaper
+            </a>
+          </div>
+
+          <div class="status-callout" id="mac-companion" role="status">
+            <div>
+              <strong>Apple Notarized Developer ID &middot; Universal macOS 14+ (Apple Silicon + Intel):</strong>
+              Gatekeeper verified (<code class="inline-code">Notarized Developer ID</code>). SHA-256: <code class="inline-code">bdd2081663abbb47162105a7d93aaf15cabad51980dd34271c133955d31ac53b</code> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.3.1" target="_blank" rel="noopener noreferrer">Release Notes</a>.
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Zero-Knowledge Tunnel Architecture">
+          <div class="hero-panel-header">
+            <span class="hero-panel-title">End-to-End Encrypted Transport (MT3E)</span>
+            <span class="badge badge-green">Zero-Knowledge</span>
+          </div>
+
+          <svg class="arch-diagram" viewBox="0 0 440 245" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing iPhone and Mac exchanging Curve25519 + AES-256-GCM ciphertext through a blind relay">
+            <rect x="8" y="14" width="118" height="122" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.18"/>
+            <text x="67" y="42" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">iPhone / iPad</text>
+            <text x="67" y="62" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-size="10.5">TapDesk iOS</text>
+            <rect x="22" y="76" width="90" height="22" rx="6" fill="#0066E6" fill-opacity="0.14"/>
+            <text x="67" y="91" text-anchor="middle" fill="#3B93FF" font-size="10" font-weight="600">Face ID Keychain</text>
+            <text x="67" y="118" text-anchor="middle" fill="currentColor" fill-opacity="0.62" font-size="9.5">256-bit sharedKey</text>
+
+            <rect x="162" y="28" width="116" height="94" rx="14" fill="currentColor" fill-opacity="0.03" stroke="#0066E6" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+            <text x="220" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">tapdesk-relay</text>
+            <text x="220" y="72" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-size="10">MIT Open Source</text>
+            <text x="220" y="92" text-anchor="middle" fill="#0D8A55" font-size="10" font-weight="700">Ciphertext Only</text>
+            <text x="220" y="108" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-size="9.5">Zero keys &middot; RAM only</text>
+
+            <rect x="314" y="14" width="118" height="122" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.18"/>
+            <text x="373" y="42" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Your Mac</text>
+            <text x="373" y="62" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-size="10.5">Companion v2.3.1</text>
+            <rect x="328" y="76" width="90" height="22" rx="6" fill="#0D8A55" fill-opacity="0.14"/>
+            <text x="373" y="91" text-anchor="middle" fill="#0D8A55" font-size="10" font-weight="600">Screen Sharing</text>
+            <text x="373" y="118" text-anchor="middle" fill="currentColor" fill-opacity="0.62" font-size="9.5">127.0.0.1 :5900/:5910</text>
+
+            <path d="M126 75 H159" stroke="#3B93FF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M281 75 H311" stroke="#3B93FF" stroke-width="2" stroke-linecap="round"/>
+
+            <rect x="14" y="156" width="412" height="74" rx="12" fill="currentColor" fill-opacity="0.035" stroke="currentColor" stroke-opacity="0.14"/>
+            <text x="28" y="179" fill="currentColor" font-size="11" font-weight="700">MT3E Wire Contract (Per-Session Perfect Forward Secrecy)</text>
+            <text x="28" y="199" fill="currentColor" fill-opacity="0.72" font-size="10">1. Ephemeral X25519 + HMAC-SHA256 mutual 84B handshake</text>
+            <text x="28" y="216" fill="currentColor" fill-opacity="0.72" font-size="10">2. Directional HKDF-SHA256 keys &rarr; AES-256-GCM [8B seq][ct][16B tag]</text>
+          </svg>
+
+          <div class="fact-strip">
+            <div class="fact-cell">
+              <span class="fact-label">Idle Mac CPU</span>
+              <span class="fact-value">Near 0%</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Self-Host Cost</span>
+              <span class="fact-value">$0 CF Workers</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Accounts / Ads</span>
+              <span class="fact-value">Zero</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Built for Mac & iPhone -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Why TapDesk</div>
+          <h2>Fast native ergonomics, verifiable security boundaries.</h2>
+          <p class="section-sub">
+            Built directly on macOS Screen Sharing and Apple CryptoKit—no heavyweight agent daemons, no mandatory account login, and no mystery cloud proxies.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/>
+              </svg>
+            </div>
+            <h3>Touch Aim Loupe &amp; Trackpad</h3>
+            <p>Hit tiny macOS menu items, terminal tabs, and Xcode controls effortlessly from a 6-inch screen with a precision magnifying loupe and native modifier bar.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>Zero-Password Pairing</h3>
+            <p>Pair with a 60-second rolling 6-digit code or QR code. Pairing bundles exchange a 256-bit key only—never your macOS password. Face ID Keychain stays strictly on device.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/>
+              </svg>
+            </div>
+            <h3>LAN, Tailscale, or 5G Relay</h3>
+            <p>Auto-discovers your Mac on Wi-Fi via Bonjour, connects peer-to-peer over Tailscale 100.x, or bridges through your own self-hosted <code class="inline-code">tapdesk-relay</code> over 5G.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+              </svg>
+            </div>
+            <h3>Near-0% Idle Mac Footprint</h3>
+            <p>Mac Companion v2.3.1 uses passive kernel TCP inspection instead of polling port 5900 and suspends UI ticks whenever the menu bar popover is closed.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>
+              </svg>
+            </div>
+            <h3>Encrypted Clipboard &amp; LAN Files</h3>
+            <p>Sync text and images over the encrypted companion channel (:5910) and stream files up to 500 MiB directly over LAN/Tailscale—bulk file streams are blocked from relay tunnels by design.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+              </svg>
+            </div>
+            <h3>Auditable Zero-Knowledge Relay</h3>
+            <p>Inspect every line of the Go &amp; Cloudflare Workers relay on GitHub. Constant-time auth tokens, per-IP pairing rate limits, and raw binary ciphertext forwarding—nothing stored on disk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Self-Host Relay -->
+    <section class="section" id="self-host">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <div class="section-kicker">Open Source &middot; MIT License</div>
+            <h2>Self-host your own zero-knowledge relay for $0.</h2>
+            <p class="section-sub" style="margin-bottom: 18px;">
+              Deploy <code class="inline-code">tapdesk-relay</code> free on <strong>Cloudflare Workers (SQLite Hibernatable Durable Objects — no credit card, 0ms cold start)</strong> or on your own Docker host in one command, then paste your <code class="inline-code">wss://</code> URL into TapDesk Mac Companion v2.3.1.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a class="btn btn-primary" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">
+                View wangyanshang/tapdesk-relay
+              </a>
+              <a class="btn btn-secondary" href="./security/">
+                Read Security Whitepaper
+              </a>
+            </div>
+          </div>
+
+          <div class="code-box">
+            <button type="button" class="copy-btn" data-copy-target="self-host-cmd">Copy</button>
+            <pre id="self-host-cmd"><code># Option A: $0 Cloudflare Workers (No credit card, 0ms cold start)
+git clone https://github.com/wangyanshang/tapdesk-relay.git
+cd tapdesk-relay/cloudflare &amp;&amp; npm install
+npx wrangler login &amp;&amp; npx wrangler deploy
+
+# Option B: Self-host with Docker Compose
+cd .. &amp;&amp; docker compose up -d
+curl http://127.0.0.1:18910/health</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Transparent Pricing</div>
+          <h2>Local, Tailscale, and self-hosted are free forever.</h2>
+          <p class="section-sub">
+            Pay only if you want TapDesk to operate a managed global zero-knowledge 5G relay for you—no subscriptions required for your own hardware, Docker host, or $0 Cloudflare Workers instance.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge badge-green">Free Forever</span>
+            <h3 style="margin-top: 12px;">Local, Tailscale &amp; Self-Hosted</h3>
+            <div class="pricing-price">
+              <span class="price-amount">$0</span>
+              <span class="price-period">forever &middot; unlimited</span>
+            </div>
+            <p>Complete remote control when you use your own network or run the MIT open-source relay.</p>
+            <ul class="check-list">
+              <li><span class="check-icon">&#10003;</span><span>Unlimited local Wi-Fi (Bonjour / mDNS) connections</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Unlimited Tailscale 100.x direct peer-to-peer 5G access</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Unlimited self-hosted <code class="inline-code">tapdesk-relay</code> (Docker or $0 Cloudflare Workers)</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Touch Aim Loupe, Face ID Keychain autofill, clipboard &amp; LAN files</span></li>
+              <li><span class="check-icon">&#10003;</span><span><strong>iOS Public TestFlight Beta is 100% free</strong> during preview</span></li>
+            </ul>
+          </article>
+
+          <article class="card card-highlight">
+            <span class="badge badge-blue">Managed Cloud Relay</span>
+            <h3 style="margin-top: 12px;">TapDesk Pro</h3>
+            <div class="pricing-price">
+              <span class="price-amount">$9.99</span>
+              <span class="price-period">/ year &nbsp;or&nbsp; $19.99&ndash;$29.99 Lifetime</span>
+            </div>
+            <p>
+              <strong>$14.99 Launch Early Bird Lifetime</strong> planned for App Store release. Covers TapDesk's managed zero-knowledge cloud relay with zero server setup.
+            </p>
+            <ul class="check-list">
+              <li><span class="check-icon">&#10003;</span><span>Zero-config 5G access via TapDesk managed global relay</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Same Curve25519 + AES-256-GCM zero-knowledge encryption</span></li>
+              <li><span class="check-icon">&#10003;</span><span>Fair-use bandwidth &amp; tunnel limits (2.5 MiB/s per tunnel, up to 4 concurrent tunnels per host)</span></li>
+              <li><span class="check-icon">&#10003;</span><span>No account required—device entitlements handled exclusively by Apple App Store</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pricing-note">
+          <strong>Beta &amp; App Store Billing Notice:</strong> TapDesk iOS on <a href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">Apple TestFlight</a> is 100% free for testing—no payments are accepted on this website. When TapDesk Pro launches on the App Store, optional Managed Cloud Relay plans will be billed exclusively through official Apple In-App Purchases.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-link" href="./">
+            <img class="brand-icon" src="./favicon.svg" alt="" width="28" height="28">
+            <span class="brand-name">TapDesk</span>
+          </a>
+          <div class="footer-copy">
+            &copy; 2026 TapDesk &middot; Zero-knowledge remote control &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">Support (GitHub Issues)</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">Report Security Issue</a>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">iOS TestFlight</a>
+          <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">GitHub Relay</a>
+          <a href="./security/">Security Whitepaper</a>
+          <a href="./privacy/">Privacy Policy</a>
+          <a href="./terms/">Terms of Service</a>
+        </nav>
+      </div>
+
+      <details class="geek-beta">
+        <summary>Experimental / Geek Beta: Unsigned Windows Companion (.exe)</summary>
+        <div class="geek-beta-body">
+          <p>
+            An experimental standalone Go companion for Windows 10/11 (x64 &amp; ARM64, v1.0.1) is in early testing. Because it does not yet carry an EV Authenticode code-signing certificate, Windows SmartScreen will display an unsigned publisher warning on launch.
+          </p>
+          <p>
+            For production use today, we recommend the Apple-notarized macOS Companion and self-hosted <code class="inline-code">tapdesk-relay</code>. Interested testers can follow progress or open a feedback thread on <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+          </p>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

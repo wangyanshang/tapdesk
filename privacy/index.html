@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — TapDesk</title>
+  <meta name="description" content="TapDesk Privacy Policy: zero user accounts, zero analytics or ad SDKs, zero password collection, and zero-knowledge encrypted relay transport.">
+  <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/privacy/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="TapDesk Home">
+        <img class="brand-icon" src="../favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">TapDesk</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="../">Home</a>
+          <a href="../security/">Security</a>
+          <a href="./" class="active">Privacy</a>
+          <a href="../terms/">Terms</a>
+        </nav>
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn" data-theme-set="auto" aria-pressed="true">Auto</button>
+          <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container-narrow">
+      <a class="back-link" href="../">&larr; Back to TapDesk</a>
+      <h1>Privacy Policy</h1>
+      <p class="doc-meta">Effective Date: December 25, 2026 &middot; Applies to TapDesk iOS, Mac Companion, and TapDesk Documentation Site</p>
+    </div>
+  </section>
+
+  <main class="container-narrow doc-body">
+    <article class="card">
+      <h2>Summary</h2>
+      <p>
+        <strong>TapDesk</strong> connects your own mobile device and your own computer using end-to-end encryption. We do not operate user accounts, do not sell or share personal information, do not embed advertising or tracking SDKs, and cannot view or decrypt your screen, keystrokes, clipboard, or files.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>1. Data We Do Not Collect</h2>
+      <ul>
+        <li><strong>Zero Accounts or Profiles:</strong> No email address, phone number, or account registration is required to use TapDesk.</li>
+        <li><strong>Zero Telemetry &amp; Analytics:</strong> Neither the iOS app, the Mac Companion, nor this static website includes third-party analytics, crash tracking SDKs, advertising identifiers (IDFA/IDFV), or tracking cookies.</li>
+        <li><strong>Zero Password Access:</strong> Pairing QR codes and 6-digit codes never contain your computer password. If you enable Face ID autofill, credentials are stored exclusively in your device's encrypted Apple Keychain.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>2. Local Device Storage &amp; Permissions</h2>
+      <ul>
+        <li><strong>Local Network (Bonjour / mDNS):</strong> Used solely to discover your own computers on your local Wi-Fi network.</li>
+        <li><strong>Camera:</strong> Used solely when you initiate QR pairing; frames are decoded locally in memory and never saved or uploaded.</li>
+        <li><strong>Face ID / Touch ID:</strong> Used via Apple LocalAuthentication to unlock locally stored Keychain entries; biometric data is never accessible to TapDesk.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>3. Optional 5G Relay Metadata</h2>
+      <p>
+        When you connect over local Wi-Fi or Tailscale, zero traffic touches any relay server. When you optionally enable a 5G relay (either a managed relay or your own self-hosted <code class="inline-code">tapdesk-relay</code>), the relay holds only volatile routing state (anonymous host UUID, one-way hashed auth token, and temporary pairing slot hash) plus rolling per-IP rate-limiting counters to prevent brute-force abuse. No session payloads, screens, or activity logs are retained.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>4. Deleting Your Data</h2>
+      <p>
+        Because all keys and configurations reside exclusively on your own devices, you can delete everything instantly: remove saved hosts or clear Keychain credentials in TapDesk settings, uninstall the iOS app, and remove TapDesk from <code class="inline-code">/Applications</code> on your Mac.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>5. Contact</h2>
+      <p>
+        For support or privacy inquiries, open an issue at <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>, report security concerns via <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a>, or email <a href="mailto:support@mailezhi.cn">support@mailezhi.cn</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top" style="border-bottom: none; padding-bottom: 0;">
+      <div class="footer-copy">&copy; 2026 TapDesk &middot; Legal contact: <a href="mailto:support@mailezhi.cn">support@mailezhi.cn</a></div>
+      <nav class="footer-links">
+        <a href="../">Home</a>
+        <a href="../security/">Security</a>
+        <a href="../terms/">Terms</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
