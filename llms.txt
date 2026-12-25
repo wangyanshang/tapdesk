@@ -8,6 +8,7 @@
 - Mac v2.3.1 SHA-256 Checksum: bdd2081663abbb47162105a7d93aaf15cabad51980dd34271c133955d31ac53b
 - iOS Public TestFlight (100% Free Beta): https://testflight.apple.com/join/YtPqT7DB
 - Open-Source Self-Hosted Relay (MIT, Go + $0 Cloudflare Workers): https://github.com/wangyanshang/tapdesk-relay
+- Live Free Global Overseas Relay (Cloudflare Workers Edge): wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/ (health: https://tapdesk-relay.oldphoto-cloudflare.workers.dev/health)
 - Security Architecture Whitepaper: https://wangyanshang.github.io/tapdesk/security/
 - Privacy Policy: https://wangyanshang.github.io/tapdesk/privacy/
 - Terms of Service: https://wangyanshang.github.io/tapdesk/terms/
