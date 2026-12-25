@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Support &amp; Setup Guide — TapDesk</title>
-  <meta name="description" content="TapDesk setup and troubleshooting guide: Mac and Windows companion installation, macOS Screen Recording and Accessibility permissions, built-in Global Edge Relay, MIT self-hosted relay, and FAQ.">
+  <meta name="description" content="TapDesk setup and troubleshooting guide: Apple Notarized Mac Companion v2.5.1, Experimental Windows Companion win-v1.0.2-experimental, iOS TestFlight, Google Play, Huawei AppGallery, macOS permissions, Global Edge Relay, and MIT self-hosted relay.">
   <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/support/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
@@ -38,20 +38,23 @@
     <div class="container-narrow">
       <a class="back-link" href="../">&larr; Back to TapDesk</a>
       <h1>Support &amp; Setup Guide</h1>
-      <p class="doc-meta">macOS 14+ &middot; iOS &amp; iPadOS &middot; Zero-Account Setup &middot; Open-Source Support via GitHub Issues</p>
+      <p class="doc-meta">Mac Companion v2.5.1 (Apple Notarized) &middot; iOS / Watch / Android / HarmonyOS &middot; Open-Source Support via GitHub Issues</p>
     </div>
   </section>
 
   <main class="container-narrow doc-body">
     <article class="card" id="install">
-      <h2>1. Installing TapDesk Companion</h2>
+      <h2>1. Installing TapDesk Companion &amp; Mobile Clients</h2>
       <p>
-        TapDesk pairs your iPhone or iPad with a lightweight native companion running on your computer. No user account or cloud sign-in is required.
+        TapDesk pairs your mobile device with a lightweight native companion running on your computer. No user account or cloud sign-in is required.
       </p>
       <ul>
-        <li><strong>macOS Companion (macOS 14+, Apple Silicon &amp; Intel Universal):</strong> Download the Apple Notarized Universal <code class="inline-code">.dmg</code> from <a href="https://github.com/wangyanshang/tapdesk-relay/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, drag TapDesk into <code class="inline-code">/Applications</code>, and launch it. Click the menu bar icon to view your 6-digit pairing code or QR code.</li>
-        <li><strong>Windows Companion (Experimental Beta, Windows 10/11 x64 &amp; ARM64):</strong> Download the standalone companion archive from the same GitHub Releases page, extract it to a local folder, and run the companion binary. Because the experimental Windows build is not yet EV code-signed, Windows SmartScreen may ask for confirmation on first launch.</li>
-        <li><strong>Pairing from iPhone / iPad:</strong> Open TapDesk on iOS, tap <strong>Add Computer</strong>, and either enter the rolling 6-digit code (works over local Wi-Fi or 5G) or scan the zero-password QR code. Pairing exchanges a 256-bit key only—never your computer login password.</li>
+        <li><strong>macOS Companion v2.5.1 (macOS 14+, Apple Silicon &amp; Intel Universal, Apple Notarized):</strong> Download <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.1/TapDesk-Mac-2.5.1.dmg">TapDesk-Mac-2.5.1.dmg</a> (7,650,140 B &middot; SHA-256: <code class="inline-code">e40235c824eab6036355c159d64170a6223e1e4354d2f31a46b00d56dde89e10</code> &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.1/TapDesk-Mac-2.5.1.dmg">Mirror</a>), drag TapDesk into <code class="inline-code">/Applications</code>, and launch it. Click the menu bar icon to view your 6-digit pairing code or QR code.</li>
+        <li><strong>Windows Companion (Experimental / Unsigned Preview, Windows 10/11 amd64 &amp; arm64):</strong> Download from the dedicated GitHub Pre-Release at <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.0.2-experimental" target="_blank" rel="noopener noreferrer">win-v1.0.2-experimental</a> (amd64: 6,366,208 B, SHA-256 <code class="inline-code">6d00d31f...2687e1</code>; arm64: 5,844,992 B, SHA-256 <code class="inline-code">249760cc...fdbff9f</code>). Because the experimental Windows build is not yet EV Authenticode code-signed and physical Windows 10/11 hardware verification is still pending, Windows SmartScreen will show an unsigned publisher warning on launch.</li>
+        <li><strong>iOS + Apple Watch + Live Activity:</strong> Install the free public beta via <a href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">Apple TestFlight</a> (App Store release coming soon).</li>
+        <li><strong>Android (LIVE on Google Play — 178 regions):</strong> Install from <a href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">Google Play</a> (honest note: v1.0.0 is currently live under legacy listing name <em>MacTap</em>; the TapDesk unified-relay update is rolling out next).</li>
+        <li><strong>HarmonyOS NEXT (LIVE on Huawei AppGallery — 199 regions ex-CN/US):</strong> Install from <a href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">Huawei AppGallery</a>.</li>
+        <li><strong>Zero-Password Pairing:</strong> Open TapDesk on your phone, tap <strong>Add Computer</strong>, and enter the rolling 6-digit code (works over local Wi-Fi or 5G) or scan the QR code. Pairing exchanges a 256-bit key only—never your computer login password.</li>
       </ul>
     </article>
 
@@ -67,7 +70,7 @@
         <li><strong>Local Network (iOS):</strong> When prompted on iPhone or iPad, allow <strong>Local Network</strong> access so TapDesk can discover your Mac automatically over Bonjour/mDNS.</li>
       </ol>
       <p style="margin-top: 10px;">
-        The Mac Companion menu bar popover displays real-time status badges for Screen Recording, Accessibility, and Screen Sharing, with one-click buttons to jump directly to the relevant System Settings pane.
+        The Mac Companion v2.5.1 menu bar popover displays real-time status badges for Screen Recording, Accessibility, Screen Sharing, and AI Agent Cockpit, with one-click buttons to jump directly to the relevant System Settings pane.
       </p>
     </article>
 
@@ -77,7 +80,7 @@
         On home or office Wi-Fi (or Tailscale <code class="inline-code">100.x</code>), TapDesk connects directly peer-to-peer with zero relay involvement. When you are away on cellular/5G, you have two zero-knowledge options:
       </p>
       <ul>
-        <li><strong>Built-in Global Edge Relay (Zero-Config, Zero-Account):</strong> Enabled by default in the Mac Companion. It establishes an end-to-end encrypted <code class="inline-code">MT3E</code> tunnel (ephemeral Curve25519 + AES-256-GCM) so the relay only forwards opaque ciphertext—never your screen, keystrokes, or keys.</li>
+        <li><strong>Built-in Global Edge Relay (Zero-Config, Zero-Account):</strong> Enabled by default in Mac Companion v2.5.1. It establishes an end-to-end encrypted <code class="inline-code">MT3E</code> tunnel (ephemeral Curve25519 + AES-256-GCM) so the relay only forwards opaque ciphertext—never your screen, keystrokes, or keys.</li>
         <li><strong>Self-Host Your Own MIT Open-Source Relay ($0 Cloudflare Workers or Docker):</strong> Audit or run the full <code class="inline-code">tapdesk-relay</code> server yourself under the MIT License with zero vendor lock-in.</li>
       </ul>
       <div class="code-box" style="margin-top: 12px;">
@@ -92,7 +95,7 @@ git clone https://github.com/wangyanshang/tapdesk-relay.git
 cd tapdesk-relay &amp;&amp; docker compose up -d</code></pre>
       </div>
       <p style="margin-top: 12px;">
-        Once deployed, paste your <code class="inline-code">https://</code> or <code class="inline-code">wss://</code> relay endpoint into <strong>Details &rarr; Built-in 5G Relay</strong> in the Mac Companion and in iOS <strong>Settings</strong>.
+        Once deployed, paste your <code class="inline-code">https://</code> or <code class="inline-code">wss://</code> relay endpoint into <strong>Details &rarr; Built-in 5G Relay</strong> in the Mac Companion and in mobile <strong>Settings</strong>.
       </p>
     </article>
 
@@ -100,10 +103,10 @@ cd tapdesk-relay &amp;&amp; docker compose up -d</code></pre>
       <h2>4. Troubleshooting FAQ</h2>
       <ul>
         <li><strong>Black screen or "Permission Required" banner:</strong> Verify both <strong>Screen &amp; System Audio Recording</strong> and <strong>Accessibility</strong> are enabled for TapDesk in macOS System Settings. After updating the app, toggle the checkbox off and back on if macOS invalidated the previous code-signature entry.</li>
-        <li><strong>Mac sleeps or disconnects when the lid closes:</strong> Enable <strong>Keep-Awake</strong> in the Mac Companion menu bar popover while plugged into power. After wake or Wi-Fi/hotspot switches, the companion automatically refreshes network interfaces and re-registers with Global Edge Relay within seconds.</li>
+        <li><strong>Mac sleeps or disconnects when the lid closes:</strong> Enable <strong>Keep Mac Awake</strong> in the Mac Companion menu bar popover while plugged into power. After wake or Wi-Fi/hotspot switches, the companion automatically refreshes network interfaces and re-registers with Global Edge Relay within seconds.</li>
         <li><strong>Local Wi-Fi discovery or LAN connection blocked by firewall:</strong> Ensure macOS Firewall (<strong>System Settings &rarr; Network &rarr; Firewall</strong>) allows incoming connections for TapDesk. TapDesk listens only on private LAN/Tailscale/loopback interfaces on companion port <code class="inline-code">5910</code> (and optional Screen Sharing <code class="inline-code">5900</code>); public non-LAN IPs are rejected before reading the first byte.</li>
         <li><strong>6-digit pairing code rejected or temporarily locked:</strong> Pairing codes rotate every 60 seconds (with a 10-second grace window). After 5 consecutive failed attempts, a 60-second anti-brute-force cooldown applies automatically. Click <strong>Refresh</strong> on Mac to generate a fresh code once the cooldown completes.</li>
-        <li><strong>Unpairing or rotating keys:</strong> Click <strong>Rotate Pairing Key</strong> in the Mac Companion Details window to immediately invalidate all previously paired devices and generate a fresh 256-bit key in macOS Keychain.</li>
+        <li><strong>Unpairing or rotating keys:</strong> Click <strong>Rotate Key</strong> in the Mac Companion popover or Details window to immediately invalidate all previously paired devices and generate a fresh 256-bit key in macOS Keychain.</li>
       </ul>
     </article>
 
@@ -113,7 +116,7 @@ cd tapdesk-relay &amp;&amp; docker compose up -d</code></pre>
         Need assistance, want to request a feature, or spotted a bug? Our support tracker is open and publicly searchable with no account lock-in beyond GitHub:
       </p>
       <ul>
-        <li><strong>General Support, Setup Questions &amp; Bug Reports:</strong> <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a> (please include your macOS version, iOS version, and connection mode: LAN, Tailscale, or Global Edge Relay).</li>
+        <li><strong>General Support, Setup Questions &amp; Bug Reports:</strong> <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">Open a GitHub Issue</a> (please include your macOS version, mobile OS version, and connection mode: LAN, Tailscale, or Global Edge Relay).</li>
         <li><strong>Security Vulnerabilities:</strong> Report privately via <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Private Security Advisories</a>.</li>
       </ul>
     </article>

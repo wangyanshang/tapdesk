@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Terms of Service — TapDesk</title>
-  <meta name="description" content="TapDesk Terms of Service covering authorized device access, MIT open-source relay, fair-use managed cloud relay, and App Store In-App Purchases.">
+  <meta name="description" content="TapDesk Terms of Service covering authorized device access, Free Forever vs TapDesk Pro plans, MIT open-source relay, fair-use managed global 5G relay, and platform store In-App Purchases.">
   <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/terms/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
@@ -51,29 +51,38 @@
     </article>
 
     <article class="card">
-      <h2>2. Open-Source Relay vs. Managed Cloud Relay</h2>
+      <h2>2. Free Forever vs. TapDesk Pro &amp; Open-Source Relay</h2>
       <ul>
+        <li><strong>Free Forever ($0):</strong> Includes 1 host over LAN, Tailscale, or your self-hosted MIT <code class="inline-code">tapdesk-relay</code> (Docker or $0 Cloudflare Workers), full classic pinch-zoom &amp; trackpad control, Touch Aim 2.5&times; Loupe, Bidirectional Clipboard, LAN File Transfer, 1 LAN AI Agent session, permanent free 30s high-risk command guard, and offline Demo Sandbox.</li>
+        <li><strong>TapDesk Pro ($9.99/yr or $24.99 Lifetime &mdash; $14.99 Launch Early Bird):</strong> Includes Managed Global 5G Relay, Multi-Host &amp; Keep-Awake, Pro AI Agent Cockpit (multi-session parallel agents, syntax-colored Git Diff, &lt;0.5s Desktop Rescue), and Apple Watch advanced controls.</li>
         <li><strong>Open-Source Relay (MIT License):</strong> The <code class="inline-code">tapdesk-relay</code> server source code (Go &amp; Cloudflare Workers Durable Objects) is licensed under the MIT License on GitHub. You may run it on your own infrastructure with no bandwidth or host caps from TapDesk.</li>
-        <li><strong>Managed Cloud Relay Fair-Use Policy:</strong> TapDesk's managed relay enforces automated fair-use limits (default 2.5 MiB/s per tunnel, up to 4 concurrent tunnels per host, 10-minute idle timeout, and per-IP pairing rate limits) to ensure reliable low-latency service for all users. Bulk file transfers are restricted to direct LAN/Tailscale connections.</li>
+        <li><strong>Managed Global 5G Relay Fair-Use Policy:</strong> TapDesk's managed relay enforces automated fair-use limits (default 2.5 MiB/s per tunnel, up to 4 concurrent tunnels per host, 10-minute idle timeout, and per-IP pairing rate limits) to ensure reliable low-latency service for all users. Bulk file transfers are restricted to direct LAN/Tailscale connections.</li>
       </ul>
     </article>
 
     <article class="card">
-      <h2>3. TestFlight Beta &amp; App Store Purchases</h2>
+      <h2>3. TestFlight Beta, Live Store Releases &amp; Purchases</h2>
       <p>
-        TapDesk iOS distributed via Apple TestFlight is provided free of charge for pre-release testing. Upon App Store release, optional TapDesk Pro Managed Cloud Relay plans ($9.99/year or Lifetime options) will be processed exclusively through Apple App Store In-App Purchases, subject to Apple's Standard Licensed Application End User License Agreement and refund policies.
+        TapDesk iOS distributed via Apple TestFlight is provided free of charge for pre-release testing. TapDesk is also live on Google Play (Android, currently v1.0.0 under legacy listing name <em>MacTap</em> with unified-relay update rolling out) and Huawei AppGallery (HarmonyOS NEXT). Upon App Store release, optional TapDesk Pro plans ($9.99/yr or $24.99 Lifetime; $14.99 Launch Early Bird) will be processed exclusively through official platform In-App Purchases, subject to Apple's Standard Licensed Application End User License Agreement and refund policies.
       </p>
     </article>
 
     <article class="card">
-      <h2>4. Disclaimer &amp; Limitation of Liability</h2>
+      <h2>4. Experimental Preview Builds</h2>
+      <p>
+        Builds explicitly labeled as Experimental or Unsigned Preview (including <code class="inline-code">win-v1.0.2-experimental</code> for Windows 10/11) are provided solely for early testing and feedback prior to full hardware verification and EV code signing.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>5. Disclaimer &amp; Limitation of Liability</h2>
       <p>
         TapDesk software and relay services are provided "as is" without warranties of any kind, express or implied. Because TapDesk uses zero-knowledge encryption, we cannot recover lost local pairing keys or device passwords. To the maximum extent permitted by law, TapDesk shall not be liable for indirect, incidental, or consequential damages arising from your use of the software or network outages.
       </p>
     </article>
 
     <article class="card">
-      <h2>5. Contact</h2>
+      <h2>6. Contact</h2>
       <p>
         Questions regarding these Terms may be raised via <a href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or privately via <a href="https://github.com/wangyanshang/tapdesk-relay/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a>.
       </p>
