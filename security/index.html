@@ -113,6 +113,11 @@ pairSlotHash  = Base64URL_NoPad(SHA-256("MacTap-CodeSlot-v3:" || sixDigitCode))<
               <td>Stored only in device Keychains; relay only sees one-way <code class="inline-code">hostAuthToken</code></td>
             </tr>
             <tr>
+              <td>AI Agent Cockpit (<code class="inline-code">ade.v1</code>) approvals, logs &amp; Git diffs</td>
+              <td><strong>No</strong></td>
+              <td>Multiplexed over existing encrypted <code class="inline-code">:5910</code> / <code class="inline-code">MT3E</code> tunnel; Mac helper binds only to a local <code class="inline-code">0600</code> Unix socket (zero new TCP listening ports)</td>
+            </tr>
+            <tr>
               <td>Bulk LAN file transfers (<code class="inline-code">MTF1</code>)</td>
               <td><strong>No</strong></td>
               <td>Explicitly blocked on relay tunnels by <code class="inline-code">CompanionTunnelPrefixGate</code> (LAN/Tailscale only)</td>

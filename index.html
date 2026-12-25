@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>TapDesk — Zero-Knowledge Mac Remote Control Over LAN, Tailscale, or 5G</title>
-  <meta name="description" content="Control your Mac from iPhone over local Wi-Fi, Tailscale, or an open-source zero-knowledge 5G relay. Apple Notarized Mac Universal DMG v2.3.1, Curve25519 + AES-256-GCM encryption, zero accounts, zero telemetry.">
+  <title>TapDesk — Zero-Knowledge Mac Remote Control &amp; AI Agent Cockpit</title>
+  <meta name="description" content="Control your Mac and local AI coding agents from iPhone over LAN, Tailscale, or an open-source zero-knowledge 5G relay. Apple Notarized Mac Universal DMG v2.4.0, AI Agent Cockpit (ade.v1) with zero new TCP ports, Curve25519 + AES-256-GCM encryption, zero accounts.">
   <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./assets/styles.css">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TapDesk">
-  <meta property="og:title" content="TapDesk — Zero-Knowledge Mac Remote Control Over LAN, Tailscale, or 5G">
-  <meta property="og:description" content="Native iOS &amp; macOS remote desktop with Apple Notarized Mac Companion v2.3.1, Curve25519 + AES-256-GCM encryption, Touch Aim Loupe, Face ID Keychain autofill, and an MIT open-source self-hostable relay.">
+  <meta property="og:title" content="TapDesk — Zero-Knowledge Mac Remote Control &amp; AI Agent Cockpit">
+  <meta property="og:description" content="Native iOS &amp; macOS remote desktop and AI Agent Cockpit (ade.v1) with Apple Notarized Mac Companion v2.4.0, zero new TCP ports, Curve25519 + AES-256-GCM encryption, and an MIT open-source self-hostable relay.">
   <meta property="og:url" content="https://wangyanshang.github.io/tapdesk/">
   <meta property="og:image" content="https://wangyanshang.github.io/tapdesk/og-tapdesk.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TapDesk — Zero-Knowledge Mac Remote Control">
-  <meta name="twitter:description" content="Control your Mac from iPhone over LAN, Tailscale, or your own $0 Cloudflare Workers / Docker zero-knowledge relay.">
+  <meta name="twitter:title" content="TapDesk — Zero-Knowledge Mac Remote Control &amp; AI Agent Cockpit">
+  <meta name="twitter:description" content="Control your Mac and local AI CLI agents from iPhone over LAN, Tailscale, or your own $0 Cloudflare Workers / Docker zero-knowledge relay.">
   <meta name="twitter:image" content="https://wangyanshang.github.io/tapdesk/og-tapdesk.png">
 
   <script type="application/ld+json">
@@ -30,12 +30,12 @@
     "name": "TapDesk",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "iOS, iPadOS, macOS 14+",
-    "softwareVersion": "Mac Companion 2.3.1 (Apple Notarized)",
+    "softwareVersion": "Mac Companion 2.4.0 (Apple Notarized)",
     "url": "https://wangyanshang.github.io/tapdesk/",
-    "downloadUrl": "https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/TapDesk-Mac-2.3.1.dmg",
+    "downloadUrl": "https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.4.0/TapDesk-Mac-2.4.0.dmg",
     "installUrl": "https://testflight.apple.com/join/YtPqT7DB",
     "image": "https://wangyanshang.github.io/tapdesk/og-tapdesk.png",
-    "description": "Zero-knowledge encrypted remote control for Mac from iPhone over LAN, Tailscale, or an open-source self-hosted 5G relay.",
+    "description": "Zero-knowledge encrypted remote desktop and native AI Agent Cockpit (ade.v1) for Mac from iPhone over LAN, Tailscale, or an open-source self-hosted 5G relay.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -61,6 +61,7 @@
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#agent-cockpit">AI Agent Cockpit</a>
           <a href="#how-it-works">Architecture</a>
           <a href="#self-host">Self-Host Relay</a>
           <a href="#pricing">Pricing</a>
@@ -93,8 +94,8 @@
           </p>
 
           <div class="cta-grid">
-            <a class="btn btn-primary" href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/TapDesk-Mac-2.3.1.dmg">
-              Download Mac v2.3.1 Notarized DMG
+            <a class="btn btn-primary" href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.4.0/TapDesk-Mac-2.4.0.dmg">
+              Download Mac v2.4.0 Notarized DMG
             </a>
             <a class="btn btn-secondary" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
               Join iOS Public TestFlight
@@ -109,8 +110,8 @@
 
           <div class="status-callout" id="mac-companion" role="status">
             <div>
-              <strong>Apple Notarized Developer ID &middot; Universal macOS 14+ (Apple Silicon + Intel):</strong>
-              Gatekeeper verified (<code class="inline-code">Notarized Developer ID</code>). SHA-256: <code class="inline-code">bdd2081663abbb47162105a7d93aaf15cabad51980dd34271c133955d31ac53b</code> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.3.1/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.3.1" target="_blank" rel="noopener noreferrer">Release Notes</a>.
+              <strong>Apple Notarized Developer ID &middot; Universal macOS 14+ (Apple Silicon + Intel) &middot; v2.4.0:</strong>
+              Gatekeeper verified (<code class="inline-code">Notarized Developer ID</code>). SHA-256: <code class="inline-code">3c7858a597587677a80d0fd395fc7229fef1457d758300a7d5e0498ac13ddc81</code> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.4.0/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.4.0" target="_blank" rel="noopener noreferrer">Release Notes</a>.
             </div>
           </div>
         </div>
@@ -137,9 +138,9 @@
 
             <rect x="314" y="14" width="118" height="122" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.18"/>
             <text x="373" y="42" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Your Mac</text>
-            <text x="373" y="62" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-size="10.5">Companion v2.3.1</text>
+            <text x="373" y="62" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-size="10.5">Companion v2.4.0</text>
             <rect x="328" y="76" width="90" height="22" rx="6" fill="#0D8A55" fill-opacity="0.14"/>
-            <text x="373" y="91" text-anchor="middle" fill="#0D8A55" font-size="10" font-weight="600">Screen Sharing</text>
+            <text x="373" y="91" text-anchor="middle" fill="#0D8A55" font-size="10" font-weight="600">Screen + ade.v1</text>
             <text x="373" y="118" text-anchor="middle" fill="currentColor" fill-opacity="0.62" font-size="9.5">127.0.0.1 :5900/:5910</text>
 
             <path d="M126 75 H159" stroke="#3B93FF" stroke-width="2" stroke-linecap="round"/>
@@ -166,6 +167,60 @@
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- AI Agent Cockpit -->
+    <section class="section" id="agent-cockpit">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">New in Mac v2.4.0 &amp; iOS v2.7.0 &middot; AI Agent Cockpit (ade.v1)</div>
+          <h2>Supervise local AI coding agents from your iPhone—with zero new TCP ports.</h2>
+          <p class="section-sub">
+            Approve agent actions, review syntax-colored Git diffs, block destructive shell commands, and jump to live remote desktop in under 0.5 seconds over the exact same encrypted TapDesk pairing.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/>
+              </svg>
+            </div>
+            <span class="badge badge-green" style="margin-bottom: 10px;">0 New TCP Ports</span>
+            <h3>Single-Pairing <code class="inline-code">ade.v1</code> Multiplexing</h3>
+            <p>
+              Multiplexes over TapDesk's existing encrypted channel (<code class="inline-code">:5910</code> on LAN, Tailscale, or <code class="inline-code">MT3E</code> 5G relay—default, free Cloudflare Workers preset, or self-hosted HTTPS/WSS relay) via a local <code class="inline-code">0600</code> Unix socket. Works with local CLI agents on your Mac: Claude Code, Codex CLI, Orca, OpenCode, or custom CLIs.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12 11 14 15 10"/><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+              </svg>
+            </div>
+            <span class="badge badge-blue" style="margin-bottom: 10px;">&lt; 0.5s Desktop Rescue</span>
+            <h3>Native Approvals, Diffs &amp; Instant Rescue</h3>
+            <p>
+              Handle remote approvals (Approve, Deny, or <code class="inline-code">^C</code> interrupt), inspect bounded streaming logs and per-file syntax-colored Git diffs natively on iOS, and switch to live remote desktop in under 0.5 seconds over the same tunnel whenever a GUI prompt needs hands-on rescue.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="0.8"/>
+              </svg>
+            </div>
+            <span class="badge badge-amber" style="margin-bottom: 10px;">Always-Free 30s Guard</span>
+            <h3>High-Risk Guard &amp; Offline Demo Sandbox</h3>
+            <p>
+              Always-free 30-second high-risk command guard protects against <code class="inline-code">rm -rf</code>, <code class="inline-code">git push --force</code>, <code class="inline-code">git reset --hard</code>, <code class="inline-code">sudo</code>, and destructive SQL within strict allowlisted working directories—plus a built-in 100% offline interactive demo sandbox to test every flow before installing Mac Companion.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -218,7 +273,7 @@
               </svg>
             </div>
             <h3>Near-0% Idle Mac Footprint</h3>
-            <p>Mac Companion v2.3.1 uses passive kernel TCP inspection instead of polling port 5900 and suspends UI ticks whenever the menu bar popover is closed.</p>
+            <p>Mac Companion v2.4.0 uses passive kernel TCP inspection instead of polling port 5900, runs its embedded Go agent helper at 0.0% idle CPU over a local <code class="inline-code">0600</code> Unix socket, and suspends UI ticks whenever the menu bar popover is closed.</p>
           </article>
 
           <article class="card">
@@ -252,7 +307,7 @@
             <div class="section-kicker">Open Source &middot; MIT License</div>
             <h2>Use our free global relay or self-host your own for $0.</h2>
             <p class="section-sub" style="margin-bottom: 14px;">
-              <strong>Live Free Global Relay (Cloudflare Workers Edge):</strong> paste <code class="inline-code">wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/</code> into TapDesk Mac Companion v2.3.1 (<strong>Details &rarr; Built-in 5G Relay</strong>) to test zero-knowledge 5G immediately (<a href="https://tapdesk-relay.oldphoto-cloudflare.workers.dev/health" target="_blank" rel="noopener noreferrer">live /health</a>).
+              <strong>Live Free Global Relay (Cloudflare Workers Edge):</strong> paste <code class="inline-code">wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/</code> into TapDesk Mac Companion v2.4.0 (<strong>Details &rarr; Built-in 5G Relay</strong>) to test zero-knowledge 5G immediately (<a href="https://tapdesk-relay.oldphoto-cloudflare.workers.dev/health" target="_blank" rel="noopener noreferrer">live /health</a>). TapDesk iOS 2.7.0 now also supports configuring your Cloudflare Workers or self-hosted <code class="inline-code">https://</code>/<code class="inline-code">wss://</code> relay directly in <strong>Settings</strong> and <strong>6-digit pairing</strong>.
             </p>
             <p class="section-sub" style="margin-bottom: 18px;">
               Prefer to run your own? Deploy <code class="inline-code">tapdesk-relay</code> free on <strong>Cloudflare Workers (SQLite Hibernatable Durable Objects — no credit card, 0ms cold start)</strong> or on your own Docker host in one command.
@@ -269,7 +324,7 @@
 
           <div class="code-box">
             <button type="button" class="copy-btn" data-copy-target="self-host-cmd">Copy</button>
-            <pre id="self-host-cmd"><code># Live Free Global Relay (paste in Mac Companion v2.3.1):
+            <pre id="self-host-cmd"><code># Live Free Global Relay (paste in Mac Companion v2.4.0 or iOS v2.7.0 Settings):
 wss://tapdesk-relay.oldphoto-cloudflare.workers.dev/
 
 # Or deploy your own $0 Cloudflare Workers relay (no card):
