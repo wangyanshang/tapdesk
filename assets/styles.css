@@ -236,6 +236,13 @@ code, pre, .mono {
   align-items: start;
 }
 
+.hero-grid > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > * {
+  min-width: 0;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -889,6 +896,7 @@ h2 {
   font-size: 0.85em;
   color: var(--text);
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Lists & Tables */
@@ -1193,6 +1201,12 @@ th.col-tapdesk {
   }
   .notify-card {
     padding: 20px 18px;
+  }
+  .badge {
+    white-space: normal;
+  }
+  .code-box {
+    max-width: 100%;
   }
 }
 
