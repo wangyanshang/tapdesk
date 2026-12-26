@@ -8,9 +8,9 @@
 - Mac Companion v2.5.2 Mirror DMG: https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg
 - Mac v2.5.2 SHA-256 Checksum: 00f119d9c52a8556a8a0ffc3d890d80dbb2b43c0df0d49c21e21f6a45e55d55d
 - Mac v2.5.2 Release Notes: https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.5.2
-- iOS + Apple Watch + Live Activity (Public TestFlight, App Store coming soon): https://testflight.apple.com/join/YtPqT7DB
-- Android (LIVE on Google Play — 178 regions; v1.0.0 live under legacy listing name MacTap, TapDesk unified-relay update rolling out next): https://play.google.com/store/apps/details?id=cn.mailezhi.mactap
-- HarmonyOS NEXT (LIVE on Huawei AppGallery — 199 regions ex-CN/US): https://appgallery.huawei.com/app/C6917624902782508143
+- iOS + Apple Watch + Live Activity (v2.9.2 Public TestFlight — clean Global Edge + Custom Self-Hosted Relay, zero China Mainland preset; App Store coming soon): https://testflight.apple.com/join/YtPqT7DB
+- Android (v1.1.0 LIVE on Google Play — 178 regions under TapDesk branding with unified global edge relay; v2.0.0 with Agent Cockpit & Win11 Beta rolling out next): https://play.google.com/store/apps/details?id=cn.mailezhi.mactap
+- HarmonyOS NEXT (v1.0.0 LIVE on Huawei AppGallery — 199 regions ex-CN/US; v2.0.0 TapDesk upgrade in Huawei review): https://appgallery.huawei.com/app/C6917624902782508143
 - Windows Companion (Experimental / Unsigned Preview, pending real Win 10/11 hardware QA): https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.0.2-experimental
   - amd64 (6,366,208 B): SHA-256 6d00d31f6889f50ef06b52af643617a3fb3a8106efccb611763ececca82687e1
   - arm64 (5,844,992 B): SHA-256 249760cc039d713ea44c11a9c990df3090f4549f245200a55ed109670fdbff9f

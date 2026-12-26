@@ -23,10 +23,6 @@
   <meta name="twitter:description" content="Approve AI coding agents, inspect colored Git diffs, and jump into <0.5s live Mac rescue from iPhone, Watch, Android &amp; HarmonyOS — zero cloud accounts.">
   <meta name="twitter:image" content="https://wangyanshang.github.io/tapdesk/og-tapdesk.png">
 
-  <!-- Cookieless Cloudflare Web Analytics ready hook (zero cookies, zero PII; enable by adding your site token):
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CF_ANALYTICS_TOKEN"}'></script>
-  -->
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -108,7 +104,7 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Apple Notarized Mac v2.5.2 &middot; Google Play &amp; AppGallery LIVE &middot; MIT Relay
+            Mac v2.5.2 Notarized &middot; iOS v2.9.2 Beta &middot; Play v1.1.0 &amp; AppGallery LIVE
           </div>
           <h1>Pocket AI Agent Cockpit &amp; <span class="hero-accent">Zero-Knowledge</span> Mac Control.</h1>
           <p class="hero-lead">
@@ -120,31 +116,37 @@
           </div>
 
           <div class="cta-grid" id="hero-cta-grid">
-            <a class="btn btn-primary" data-platform-cta="mac" href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">
+            <a class="btn btn-primary" data-platform-cta="mac" data-track-event="cta_mac_dmg" href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">
               Download Mac v2.5.2 Notarized DMG
             </a>
-            <a class="btn btn-secondary" data-platform-cta="ios" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
-              Join iOS + Watch TestFlight
+            <a class="btn btn-secondary" data-platform-cta="ios" data-track-event="cta_testflight" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
+              Join iOS + Watch v2.9.2 TestFlight
             </a>
-            <a class="btn btn-subtle" data-platform-cta="android" href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">
-              Google Play (Android LIVE)
+            <a class="btn btn-subtle" data-platform-cta="android" data-track-event="cta_play" href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">
+              Google Play &middot; TapDesk v1.1.0 LIVE
             </a>
-            <a class="btn btn-subtle" data-platform-cta="harmony" href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">
-              Huawei AppGallery (LIVE)
+            <a class="btn btn-subtle" data-platform-cta="harmony" data-track-event="cta_harmony" href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">
+              AppGallery &middot; v1.0.0 LIVE
             </a>
           </div>
 
           <div class="platform-strip" aria-label="Verified platform availability">
-            <a class="platform-pill" href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">
-              <span class="platform-pill-dot dot-green" aria-hidden="true"></span>Mac DMG Mirror
+            <a class="platform-pill" data-track-event="cta_mac_dmg" href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">
+              <span class="platform-pill-dot dot-green" aria-hidden="true"></span>Mac v2.5.2 Mirror
             </a>
-            <a class="platform-pill" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
-              <span class="platform-pill-dot dot-blue" aria-hidden="true"></span>iOS + Watch TestFlight (App Store Soon)
+            <a class="platform-pill" data-track-event="cta_testflight" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
+              <span class="platform-pill-dot dot-blue" aria-hidden="true"></span>iOS/Watch v2.9.2 Beta
             </a>
-            <a class="platform-pill" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">
-              <span class="platform-pill-dot dot-green" aria-hidden="true"></span>Open-Source MIT Relay
+            <a class="platform-pill" data-track-event="cta_play" href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">
+              <span class="platform-pill-dot dot-green" aria-hidden="true"></span>Play v1.1.0 LIVE
             </a>
-            <a class="platform-pill" href="#windows">
+            <a class="platform-pill" data-track-event="cta_harmony" href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">
+              <span class="platform-pill-dot dot-green" aria-hidden="true"></span>AppGallery v1.0.0 (v2.0.0 Review)
+            </a>
+            <a class="platform-pill" data-track-event="cta_relay" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">
+              <span class="platform-pill-dot dot-green" aria-hidden="true"></span>MIT Relay
+            </a>
+            <a class="platform-pill" data-track-event="cta_windows" href="#windows">
               <span class="platform-pill-dot dot-amber" aria-hidden="true"></span>Windows Preview
             </a>
           </div>
@@ -152,105 +154,159 @@
           <div class="status-callout" id="mac-companion" role="status">
             <div>
               <strong>Apple Notarized Developer ID &middot; Universal macOS 14+ (Apple Silicon + Intel) &middot; v2.5.2 (7.45 MiB / 7,812,894 B):</strong>
-              SHA-256: <code class="inline-code">00f119d9c52a8556a8a0ffc3d890d80dbb2b43c0df0d49c21e21f6a45e55d55d</code> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.5.2" target="_blank" rel="noopener noreferrer">Release Notes</a> &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">Mirror DMG</a>.<br>
+              SHA-256: <code class="inline-code">00f119d9c52a8556a8a0ffc3d890d80dbb2b43c0df0d49c21e21f6a45e55d55d</code> &middot; <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.5.2" target="_blank" rel="noopener noreferrer">Release Notes</a> &middot; <a data-track-event="cta_mac_dmg" href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">Mirror DMG</a>.<br>
               <span><strong>New in v2.5.2:</strong> Scheme C RFB Focus (<code class="inline-code">windows.focus.v1</code> + Retina-invariant <code class="inline-code">[0, 1] &times; [0, 1]</code> RFB focus &amp; H.264 Beta fixes) and Slim Approval-First Agent Cockpit (real Orca <em>Needs you</em> approvals, zero synthetic stub rows).</span><br>
-              <span style="color: var(--text-secondary);">Android note: v1.0.0 is LIVE on Google Play (178 regions) under legacy listing name <em>MacTap</em>; TapDesk unified-relay update rolling out next. HarmonyOS NEXT is LIVE on AppGallery (199 regions ex-CN/US).</span>
+              <span style="color: var(--text-secondary);"><strong>Live clients:</strong> iOS/Watch <strong>v2.9.2</strong> Public TestFlight (<code class="inline-code">YtPqT7DB</code>, clean Global Edge + Custom Self-Hosted Relay, zero China Mainland preset) &middot; Android <strong>v1.1.0 LIVE</strong> on Google Play under TapDesk branding with unified global edge relay (v2.0.0 with Agent Cockpit &amp; Win11 Beta rolling out next) &middot; HarmonyOS NEXT <strong>v1.0.0 LIVE</strong> on AppGallery (v2.0.0 TapDesk upgrade in Huawei review).</span>
             </div>
           </div>
         </div>
 
-        <!-- Above-the-Fold Real-Screenshot Interactive & Auto-Playing Walkthrough -->
-        <aside class="hero-panel" id="hero-showcase" aria-label="TapDesk real native screenshots walkthrough">
-          <div class="hero-panel-header">
-            <span class="hero-panel-title">Real Native Pixels &middot; 4-Step Walkthrough</span>
-            <div class="showcase-controls">
-              <span class="badge badge-green">Zero-Knowledge</span>
-              <button type="button" class="showcase-play-btn" data-showcase-toggle aria-pressed="false">Pause</button>
-            </div>
-          </div>
-
-          <div class="showcase-stage">
-            <div class="showcase-slide is-active" data-slide="0">
-              <div class="device-frame">
-                <img class="device-shot device-shot-mac" src="./assets/screen-pair-mac.png" alt="TapDesk Mac Companion v2.5.2 menu bar popover showing 6-digit rolling pairing code 842 916, Built-in 5G Global Edge Relay, Tailscale 5G, Screen Sharing, Keep Mac Awake, and AI Agent Cockpit" width="640" height="1073">
-              </div>
-              <div class="slide-caption">
-                <strong>1. 6-Digit Zero-Knowledge Pair:</strong> Mac Companion v2.5.2 rotates a single-use 6-digit code every 60s to exchange a 256-bit local key—never your macOS password.
+        <!-- Right Column: Above-the-Fold 15s Authentic Demo Video + Switchable 4-Step Walkthrough + Early Bird Waitlist -->
+        <div class="hero-right-col">
+          <aside class="hero-panel" id="hero-showcase" aria-label="TapDesk 15-second real demo video and 4-step screenshot walkthrough">
+            <div class="hero-panel-header">
+              <span class="hero-panel-title">Real Capture &middot; iOS v2.9.2 &amp; Mac v2.5.2</span>
+              <div class="showcase-mode-switch" role="tablist" aria-label="Showcase view mode">
+                <button type="button" class="showcase-mode-btn" role="tab" data-showcase-mode="video" aria-selected="true">15s Live Demo</button>
+                <button type="button" class="showcase-mode-btn" role="tab" data-showcase-mode="walkthrough" aria-selected="false">4-Step Tour</button>
               </div>
             </div>
 
-            <div class="showcase-slide" data-slide="1">
-              <div class="device-frame">
-                <img class="device-shot" src="./assets/screen-agent-cockpit.png" alt="TapDesk iOS AI Agent Cockpit showing pending Claude Code approval with Approve, Deny, Ctrl-C, Rescue on Desktop, parallel Codex and Orca sessions, and Dynamic Island Live Activity" width="540" height="1174" loading="lazy">
+            <!-- View 1: Authentic 15.967s Real Capture Demo Video -->
+            <div class="showcase-view" data-showcase-view="video">
+              <div class="video-stage">
+                <video class="hero-demo-video" autoplay muted loop playsinline controls preload="metadata" poster="./assets/tapdesk-demo-poster.png" width="1280" height="720">
+                  <source src="./assets/tapdesk-demo-15s.mp4" type="video/mp4">
+                </video>
               </div>
-              <div class="slide-caption">
-                <strong>2. AI Agent Cockpit &amp; 30s Guard:</strong> Approve Claude Code, Codex &amp; Orca from Lock Screen Live Activity or iOS, protected by an always-free 30s destructive-command guard.
+              <div class="video-caption-bar">
+                <span><strong>15s real device capture:</strong> AI Agent Guard &rarr; &lt;0.5s Mac Rescue &rarr; 2.5&times; Loupe &rarr; 6-Digit E2EE Pair.</span>
+                <button type="button" class="link-btn" data-switch-mode="walkthrough">4-Step Screenshots &rarr;</button>
               </div>
             </div>
 
-            <div class="showcase-slide" data-slide="2">
-              <div class="device-frame">
-                <div class="device-shot-pair">
-                  <img class="device-shot" src="./assets/screen-desktop-loupe.png" alt="TapDesk iOS live desktop rescue with 2.5x Touch Aim Loupe magnified over a macOS Terminal window" width="540" height="1174" loading="lazy">
-                  <img class="device-shot" src="./assets/screen-desktop-classic.png" alt="TapDesk iOS full classic desktop control with Face ID Keychain prompt, Back to Agents pill, modifier bar, and precision trackpad" width="540" height="1174" loading="lazy">
+            <!-- View 2: Interactive Auto-Playing 4-Step Native Screenshot Walkthrough -->
+            <div class="showcase-view" data-showcase-view="walkthrough" hidden>
+              <div class="walkthrough-toolbar">
+                <span>Real Native Pixels &middot; Zero-Knowledge</span>
+                <button type="button" class="showcase-play-btn" data-showcase-toggle aria-pressed="false">Pause</button>
+              </div>
+
+              <div class="showcase-stage">
+                <div class="showcase-slide is-active" data-slide="0">
+                  <div class="device-frame">
+                    <img class="device-shot device-shot-mac" src="./assets/screen-pair-mac.png" alt="TapDesk Mac Companion v2.5.2 menu bar popover showing 6-digit rolling pairing code 842 916, Built-in 5G Global Edge Relay, Tailscale 5G, Screen Sharing, Keep Mac Awake, and AI Agent Cockpit" width="640" height="768" loading="lazy">
+                  </div>
+                  <div class="slide-caption">
+                    <strong>1. 6-Digit Zero-Knowledge Pair:</strong> Mac Companion v2.5.2 rotates a single-use 6-digit code every 60s to exchange a 256-bit local key—never your macOS password.
+                  </div>
+                </div>
+
+                <div class="showcase-slide" data-slide="1">
+                  <div class="device-frame">
+                    <img class="device-shot" src="./assets/screen-agent-cockpit.png" alt="TapDesk iOS AI Agent Cockpit showing pending Claude Code approval with Approve, Deny, Ctrl-C, Rescue on Desktop, parallel Codex and Orca sessions, and Dynamic Island Live Activity" width="540" height="1174" loading="lazy">
+                  </div>
+                  <div class="slide-caption">
+                    <strong>2. AI Agent Cockpit &amp; 30s Guard:</strong> Approve Claude Code, Codex &amp; Orca from Lock Screen Live Activity or iOS, protected by an always-free 30s destructive-command guard.
+                  </div>
+                </div>
+
+                <div class="showcase-slide" data-slide="2">
+                  <div class="device-frame">
+                    <div class="device-shot-pair">
+                      <img class="device-shot" src="./assets/screen-desktop-loupe.png" alt="TapDesk iOS live desktop rescue with 2.5x Touch Aim Loupe magnified over a macOS Terminal window" width="540" height="1174" loading="lazy">
+                      <img class="device-shot" src="./assets/screen-desktop-classic.png" alt="TapDesk iOS full classic desktop control with Face ID Keychain prompt, Back to Agents pill, modifier bar, and precision trackpad" width="540" height="1174" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="slide-caption">
+                    <strong>3. &lt;0.5s Live Desktop Rescue &amp; 2.5&times; Loupe:</strong> Jump straight into native macOS Screen Sharing with precision 2.5&times; Touch Aim Loupe, classic pinch-zoom, and Face ID Keychain autofill.
+                  </div>
+                </div>
+
+                <div class="showcase-slide" data-slide="3">
+                  <div class="device-frame">
+                    <div class="device-shot-pair">
+                      <img class="device-shot device-shot-watch" src="./assets/screen-watch-cockpit.png" alt="TapDesk Apple Watch app showing pending AI Agent approval with Approve and Deny buttons" width="340" height="405" loading="lazy">
+                      <img class="device-shot device-shot-watch" src="./assets/screen-watch-remote.png" alt="TapDesk Apple Watch Remote showing Digital Crown Volume, Media playback, and Keynote Slides controls" width="340" height="405" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="slide-caption">
+                    <strong>4. Apple Watch Independent Control:</strong> Approve or deny AI agent commands, adjust Mac volume with the Digital Crown, and control media or Keynote slides right from your wrist.
+                  </div>
+                </div>
+
+                <div class="showcase-progress-track" aria-hidden="true">
+                  <div class="showcase-progress-bar" data-showcase-progress></div>
                 </div>
               </div>
-              <div class="slide-caption">
-                <strong>3. &lt;0.5s Live Desktop Rescue &amp; 2.5&times; Loupe:</strong> Jump straight into native macOS Screen Sharing with precision 2.5&times; Touch Aim Loupe, classic pinch-zoom, and Face ID Keychain autofill.
+
+              <div class="showcase-tabs" role="tablist" aria-label="Walkthrough steps">
+                <button type="button" class="showcase-tab" role="tab" data-slide-tab="0" aria-selected="true">
+                  <span class="tab-num">1</span>
+                  <span>6-Digit Zero-Knowledge Pair</span>
+                </button>
+                <button type="button" class="showcase-tab" role="tab" data-slide-tab="1" aria-selected="false">
+                  <span class="tab-num">2</span>
+                  <span>AI Agent Cockpit &amp; 30s Guard</span>
+                </button>
+                <button type="button" class="showcase-tab" role="tab" data-slide-tab="2" aria-selected="false">
+                  <span class="tab-num">3</span>
+                  <span>&lt;0.5s Rescue &amp; 2.5&times; Loupe</span>
+                </button>
+                <button type="button" class="showcase-tab" role="tab" data-slide-tab="3" aria-selected="false">
+                  <span class="tab-num">4</span>
+                  <span>Watch Independent Control</span>
+                </button>
               </div>
             </div>
 
-            <div class="showcase-slide" data-slide="3">
-              <div class="device-frame">
-                <div class="device-shot-pair">
-                  <img class="device-shot device-shot-watch" src="./assets/screen-watch-cockpit.png" alt="TapDesk Apple Watch app showing pending AI Agent approval with Approve and Deny buttons" width="340" height="405" loading="lazy">
-                  <img class="device-shot device-shot-watch" src="./assets/screen-watch-remote.png" alt="TapDesk Apple Watch Remote showing Digital Crown Volume, Media playback, and Keynote Slides controls" width="340" height="405" loading="lazy">
-                </div>
+            <div class="fact-strip">
+              <div class="fact-cell">
+                <span class="fact-label">Idle Mac CPU</span>
+                <span class="fact-value">Near 0%</span>
               </div>
-              <div class="slide-caption">
-                <strong>4. Apple Watch Independent Control:</strong> Approve or deny AI agent commands, adjust Mac volume with the Digital Crown, and control media or Keynote slides right from your wrist.
+              <div class="fact-cell">
+                <span class="fact-label">Self-Host Relay</span>
+                <span class="fact-value">$0 CF Workers</span>
+              </div>
+              <div class="fact-cell">
+                <span class="fact-label">Accounts / Ads</span>
+                <span class="fact-value">Zero</span>
               </div>
             </div>
+          </aside>
 
-            <div class="showcase-progress-track" aria-hidden="true">
-              <div class="showcase-progress-bar" data-showcase-progress></div>
+          <!-- App Store Launch & $14.99 Early Bird Waitlist Form -->
+          <section class="waitlist-card" id="waitlist" aria-labelledby="waitlist-heading">
+            <div class="waitlist-head">
+              <h2 class="waitlist-title" id="waitlist-heading">App Store Launch &amp; $14.99 Early Bird Waitlist</h2>
+              <span class="badge badge-blue">One Launch Alert</span>
             </div>
-          </div>
-
-          <div class="showcase-tabs" role="tablist" aria-label="Walkthrough steps">
-            <button type="button" class="showcase-tab" role="tab" data-slide-tab="0" aria-selected="true">
-              <span class="tab-num">1</span>
-              <span>6-Digit Zero-Knowledge Pair</span>
-            </button>
-            <button type="button" class="showcase-tab" role="tab" data-slide-tab="1" aria-selected="false">
-              <span class="tab-num">2</span>
-              <span>AI Agent Cockpit &amp; 30s Guard</span>
-            </button>
-            <button type="button" class="showcase-tab" role="tab" data-slide-tab="2" aria-selected="false">
-              <span class="tab-num">3</span>
-              <span>&lt;0.5s Rescue &amp; 2.5&times; Loupe</span>
-            </button>
-            <button type="button" class="showcase-tab" role="tab" data-slide-tab="3" aria-selected="false">
-              <span class="tab-num">4</span>
-              <span>Watch Independent Control</span>
-            </button>
-          </div>
-
-          <div class="fact-strip">
-            <div class="fact-cell">
-              <span class="fact-label">Idle Mac CPU</span>
-              <span class="fact-value">Near 0%</span>
-            </div>
-            <div class="fact-cell">
-              <span class="fact-label">Self-Host Relay</span>
-              <span class="fact-value">$0 CF Workers</span>
-            </div>
-            <div class="fact-cell">
-              <span class="fact-label">Accounts / Ads</span>
-              <span class="fact-value">Zero</span>
-            </div>
-          </div>
-        </aside>
+            <p class="waitlist-sub">
+              Get notified once when TapDesk hits the iOS App Store to lock <strong>$14.99 Lifetime Pro</strong> ($24.99 reg). App stays 100% zero-account &amp; zero-cookie.
+            </p>
+            <form class="waitlist-form" id="waitlist-form" novalidate>
+              <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="waitlist-row">
+                <input id="waitlist-email" class="waitlist-input" type="email" name="email" placeholder="you@domain.com" autocomplete="email" inputmode="email" required aria-label="Email address for App Store launch alert">
+                <select id="waitlist-platform" class="waitlist-select" name="platform" aria-label="Primary platform (optional)">
+                  <option value="">Platform (optional)</option>
+                  <option value="ios">iOS / Watch</option>
+                  <option value="mac">macOS</option>
+                  <option value="android">Android</option>
+                  <option value="harmonyos">HarmonyOS</option>
+                  <option value="windows">Windows</option>
+                </select>
+                <button type="submit" class="btn btn-primary waitlist-submit">Notify Me</button>
+              </div>
+              <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
+              <div class="waitlist-meta">
+                <span>Stored solely for 1 launch email &middot; <a href="./privacy/">Privacy Policy</a></span>
+                <a data-track-event="cta_testflight" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">Try v2.9.2 TestFlight now &rarr;</a>
+              </div>
+            </form>
+          </section>
+        </div>
       </div>
     </section>
 
@@ -493,7 +549,7 @@
               Prefer to run your own? Deploy <code class="inline-code">tapdesk-relay</code> free on <strong>Cloudflare Workers (SQLite Hibernatable Durable Objects — no credit card, 0ms cold start)</strong> or on your own Docker host in one command.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <a class="btn btn-primary" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary" data-track-event="cta_relay" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">
                 View wangyanshang/tapdesk-relay
               </a>
               <a class="btn btn-secondary" href="./security/">
@@ -585,7 +641,7 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
         <article class="card card-amber">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
             <span class="badge badge-amber">Experimental / Unsigned Preview &middot; Pending Real Win 10/11 Hardware QA</span>
-            <a class="btn btn-amber" href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.0.2-experimental" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-amber" data-track-event="cta_windows" href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.0.2-experimental" target="_blank" rel="noopener noreferrer">
               View GitHub Pre-Release (win-v1.0.2-experimental) &rarr;
             </a>
           </div>
@@ -659,9 +715,9 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
           <details class="faq-item">
             <summary>5. What is the real live status of iOS, Android, and HarmonyOS NEXT today?</summary>
             <div class="faq-body">
-              <p><strong>iOS + Apple Watch + Live Activity:</strong> Public TestFlight is open right now (<a href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">Join TestFlight</a>); App Store release is coming soon.</p>
-              <p><strong>Android:</strong> LIVE on <a href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">Google Play across 178 regions</a>! Honest note: v1.0.0 is live under the legacy listing name <em>MacTap</em>, with the unified TapDesk relay update rolling out next.</p>
-              <p><strong>HarmonyOS NEXT:</strong> LIVE on <a href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">Huawei AppGallery across 199 regions</a> (ex-CN/US).</p>
+              <p><strong>iOS + Apple Watch + Live Activity:</strong> <strong>v2.9.2</strong> Public TestFlight is open right now (<a data-track-event="cta_testflight" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">Join TestFlight <code class="inline-code">YtPqT7DB</code></a>) with clean Global Edge + Custom Self-Hosted Relay support (zero China Mainland preset); App Store release is coming soon.</p>
+              <p><strong>Android:</strong> <strong>v1.1.0 LIVE</strong> on <a data-track-event="cta_play" href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">Google Play across 178 regions</a> under <strong>TapDesk</strong> branding with the unified global edge relay (<strong>v2.0.0</strong> with Agent Cockpit &amp; Win11 Beta rolling out next).</p>
+              <p><strong>HarmonyOS NEXT:</strong> <strong>v1.0.0 LIVE</strong> on <a data-track-event="cta_harmony" href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">Huawei AppGallery across 199 regions</a> (ex-CN/US); the <strong>v2.0.0</strong> TapDesk upgrade is currently in Huawei review.</p>
             </div>
           </details>
 
@@ -683,18 +739,18 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
             <div class="section-kicker" style="margin-bottom: 6px;">Launch Updates &amp; App Store Release</div>
             <h2 style="font-size: 1.55rem; margin-bottom: 8px;">Get notified when TapDesk hits the App Store.</h2>
             <p class="section-sub" style="font-size: 0.95rem;">
-              No marketing mailing lists or tracking cookies. Watch GitHub Releases for signed builds, join iOS Public TestFlight today, or subscribe to release discussions.
+              Join the one-email <strong>$14.99 Early Bird Waitlist</strong> above, install iOS/Watch v2.9.2 Public TestFlight today, or watch GitHub Releases for signed companion builds.
             </p>
           </div>
           <div class="notify-actions">
-            <a class="btn btn-primary" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
-              Join iOS Public TestFlight
+            <a class="btn btn-primary" data-track-event="waitlist_open" href="#waitlist">
+              Join $14.99 Early Bird Waitlist &uarr;
             </a>
-            <a class="btn btn-secondary" href="https://github.com/wangyanshang/tapdesk-relay/releases" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-secondary" data-track-event="cta_testflight" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">
+              Join iOS v2.9.2 TestFlight
+            </a>
+            <a class="btn btn-subtle" data-track-event="cta_relay" href="https://github.com/wangyanshang/tapdesk-relay/releases" target="_blank" rel="noopener noreferrer">
               Watch GitHub Releases
-            </a>
-            <a class="btn btn-subtle" href="https://github.com/wangyanshang/tapdesk-relay/issues" target="_blank" rel="noopener noreferrer">
-              Feedback &amp; Discussions
             </a>
           </div>
         </div>
@@ -716,10 +772,10 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
         </div>
 
         <nav class="footer-links" aria-label="Footer navigation">
-          <a href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">iOS TestFlight</a>
-          <a href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">Google Play</a>
-          <a href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">AppGallery</a>
-          <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">GitHub Relay</a>
+          <a data-track-event="cta_testflight" href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">iOS TestFlight</a>
+          <a data-track-event="cta_play" href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">Google Play</a>
+          <a data-track-event="cta_harmony" href="https://appgallery.huawei.com/app/C6917624902782508143" target="_blank" rel="noopener noreferrer">AppGallery</a>
+          <a data-track-event="cta_relay" href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">GitHub Relay</a>
           <a href="./security/">Security</a>
           <a href="./privacy/">Privacy</a>
           <a href="./terms/">Terms</a>
