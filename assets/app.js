@@ -43,7 +43,7 @@
       label = "Detected Android · Live on Google Play (178 regions)";
     } else if (!isMac) {
       targetKey = "mac";
-      label = "Start with Apple Notarized Mac Companion v2.5.1 + Mobile Client";
+      label = "Start with Apple Notarized Mac Companion v2.5.2 + Mobile Client";
     }
 
     if (note) {

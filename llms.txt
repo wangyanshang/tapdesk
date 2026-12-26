@@ -4,10 +4,10 @@
 
 ## Primary Links
 - Website: https://wangyanshang.github.io/tapdesk/
-- Mac Companion v2.5.1 (Apple Notarized Universal DMG, x86_64 + arm64, 7,650,140 B): https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.1/TapDesk-Mac-2.5.1.dmg
-- Mac Companion v2.5.1 Mirror DMG: https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.1/TapDesk-Mac-2.5.1.dmg
-- Mac v2.5.1 SHA-256 Checksum: e40235c824eab6036355c159d64170a6223e1e4354d2f31a46b00d56dde89e10
-- Mac v2.5.1 Release Notes: https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.5.1
+- Mac Companion v2.5.2 (Apple Notarized Universal DMG, x86_64 + arm64, 7,812,894 B): https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg
+- Mac Companion v2.5.2 Mirror DMG: https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg
+- Mac v2.5.2 SHA-256 Checksum: 00f119d9c52a8556a8a0ffc3d890d80dbb2b43c0df0d49c21e21f6a45e55d55d
+- Mac v2.5.2 Release Notes: https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.5.2
 - iOS + Apple Watch + Live Activity (Public TestFlight, App Store coming soon): https://testflight.apple.com/join/YtPqT7DB
 - Android (LIVE on Google Play — 178 regions; v1.0.0 live under legacy listing name MacTap, TapDesk unified-relay update rolling out next): https://play.google.com/store/apps/details?id=cn.mailezhi.mactap
 - HarmonyOS NEXT (LIVE on Huawei AppGallery — 199 regions ex-CN/US): https://appgallery.huawei.com/app/C6917624902782508143
@@ -23,8 +23,8 @@
 - Private Security Disclosure: https://github.com/wangyanshang/tapdesk-relay/security/advisories/new
 
 ## Key Architecture Facts
-- **Mac Companion v2.5.1 (Universal x86_64 + arm64, macOS 14+, Apple Notarized Developer ID):** Uses native macOS Screen Sharing (RFB :5900), a lightweight encrypted companion service (:5910), and an embedded Universal Go helper communicating over a local `0600` Unix socket with zero new TCP listening ports and near-0% idle CPU. Supports built-in managed Global Edge Relay, $0 Cloudflare Workers preset, or custom self-hosted `https://`/`wss://` `tapdesk-relay` URLs.
-- **AI Agent Cockpit (`ade.v1`):** Single-pairing multiplexing over `:5910` / `MT3E` for local CLI agents on Mac (Claude Code, Codex CLI, Orca, OpenCode, or custom CLIs). Provides native iOS & Apple Watch remote approvals (Approve / Deny / `^C`), Dynamic Island & Lock Screen Live Activity, bounded streaming logs, per-file syntax-colored Git Diff, < 0.5s one-tap live remote desktop rescue, an always-free 30-second high-risk command guard (`rm -rf`, `git push --force`, `git reset --hard`, `sudo`, destructive SQL, allowlisted working directories), and a built-in 100% offline interactive demo sandbox.
+- **Mac Companion v2.5.2 (Universal x86_64 + arm64, macOS 14+, Apple Notarized Developer ID):** Uses native macOS Screen Sharing (RFB :5900), a lightweight encrypted companion service (:5910) with Scheme C RFB Focus (`windows.focus.v1` Retina-invariant `[0, 1] x [0, 1]` focus coordinates + MTV1 H.264 Beta streaming fixes), and an embedded Universal Go helper communicating over a local `0600` Unix socket with zero new TCP listening ports and near-0% idle CPU. Supports built-in managed Global Edge Relay, $0 Cloudflare Workers preset, or custom self-hosted `https://`/`wss://` `tapdesk-relay` URLs.
+- **Slim Approval-First AI Agent Cockpit (`ade.v1`):** Single-pairing multiplexing over `:5910` / `MT3E` for real Orca `Needs you` approval items (zero synthetic/stub rows) and local CLI agents on Mac (Claude Code, Codex CLI, Orca, OpenCode, or custom CLIs). Provides native iOS & Apple Watch remote approvals (Approve / Deny / `^C`), Dynamic Island & Lock Screen Live Activity, bounded streaming logs, per-file syntax-colored Git Diff, < 0.5s one-tap live remote desktop rescue, an always-free 30-second high-risk command guard (`rm -rf`, `git push --force`, `git reset --hard`, `sudo`, destructive SQL, allowlisted working directories), and a built-in 100% offline interactive demo sandbox.
 - **Zero-Knowledge Encryption (`MT3E` & `MTP2`):** 6-digit rolling pairing codes and QR pairing exchange a 256-bit `sharedKey` locally using Curve25519 ECDH + HKDF-SHA256 + AES-256-GCM. Remote 5G tunnels perform an 84-byte mutually authenticated ephemeral Curve25519 handshake with strict monotonic sequence numbers. The relay only forwards opaque binary ciphertext frames.
 - **Zero Accounts & Zero Password Collection:** Pairing QR codes and 6-digit codes never contain desktop passwords. Optional Face ID / biometric autofill stores credentials strictly in local device Keychain/Keystore.
 

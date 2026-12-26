@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Support &amp; Setup Guide — TapDesk</title>
-  <meta name="description" content="TapDesk setup and troubleshooting guide: Apple Notarized Mac Companion v2.5.1, Experimental Windows Companion win-v1.0.2-experimental, iOS TestFlight, Google Play, Huawei AppGallery, macOS permissions, Global Edge Relay, and MIT self-hosted relay.">
+  <meta name="description" content="TapDesk setup and troubleshooting guide: Apple Notarized Mac Companion v2.5.2, Experimental Windows Companion win-v1.0.2-experimental, iOS TestFlight, Google Play, Huawei AppGallery, macOS permissions, Global Edge Relay, and MIT self-hosted relay.">
   <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/support/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
@@ -38,7 +38,7 @@
     <div class="container-narrow">
       <a class="back-link" href="../">&larr; Back to TapDesk</a>
       <h1>Support &amp; Setup Guide</h1>
-      <p class="doc-meta">Mac Companion v2.5.1 (Apple Notarized) &middot; iOS / Watch / Android / HarmonyOS &middot; Open-Source Support via GitHub Issues</p>
+      <p class="doc-meta">Mac Companion v2.5.2 (Apple Notarized) &middot; iOS / Watch / Android / HarmonyOS &middot; Open-Source Support via GitHub Issues</p>
     </div>
   </section>
 
@@ -49,7 +49,7 @@
         TapDesk pairs your mobile device with a lightweight native companion running on your computer. No user account or cloud sign-in is required.
       </p>
       <ul>
-        <li><strong>macOS Companion v2.5.1 (macOS 14+, Apple Silicon &amp; Intel Universal, Apple Notarized):</strong> Download <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.1/TapDesk-Mac-2.5.1.dmg">TapDesk-Mac-2.5.1.dmg</a> (7,650,140 B &middot; SHA-256: <code class="inline-code">e40235c824eab6036355c159d64170a6223e1e4354d2f31a46b00d56dde89e10</code> &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.1/TapDesk-Mac-2.5.1.dmg">Mirror</a>), drag TapDesk into <code class="inline-code">/Applications</code>, and launch it. Click the menu bar icon to view your 6-digit pairing code or QR code.</li>
+        <li><strong>macOS Companion v2.5.2 (macOS 14+, Apple Silicon &amp; Intel Universal, Apple Notarized):</strong> Download <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">TapDesk-Mac-2.5.2.dmg</a> (7,812,894 B &middot; SHA-256: <code class="inline-code">00f119d9c52a8556a8a0ffc3d890d80dbb2b43c0df0d49c21e21f6a45e55d55d</code> &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.2/TapDesk-Mac-2.5.2.dmg">Mirror</a>), drag TapDesk into <code class="inline-code">/Applications</code>, and launch it. Click the menu bar icon to view your 6-digit pairing code or QR code. Includes Scheme C RFB Focus (<code class="inline-code">windows.focus.v1</code>) and Slim Approval-First Agent Cockpit (<code class="inline-code">ade.v1</code>).</li>
         <li><strong>Windows Companion (Experimental / Unsigned Preview, Windows 10/11 amd64 &amp; arm64):</strong> Download from the dedicated GitHub Pre-Release at <a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.0.2-experimental" target="_blank" rel="noopener noreferrer">win-v1.0.2-experimental</a> (amd64: 6,366,208 B, SHA-256 <code class="inline-code">6d00d31f...2687e1</code>; arm64: 5,844,992 B, SHA-256 <code class="inline-code">249760cc...fdbff9f</code>). Because the experimental Windows build is not yet EV Authenticode code-signed and physical Windows 10/11 hardware verification is still pending, Windows SmartScreen will show an unsigned publisher warning on launch.</li>
         <li><strong>iOS + Apple Watch + Live Activity:</strong> Install the free public beta via <a href="https://testflight.apple.com/join/YtPqT7DB" target="_blank" rel="noopener noreferrer">Apple TestFlight</a> (App Store release coming soon).</li>
         <li><strong>Android (LIVE on Google Play — 178 regions):</strong> Install from <a href="https://play.google.com/store/apps/details?id=cn.mailezhi.mactap" target="_blank" rel="noopener noreferrer">Google Play</a> (honest note: v1.0.0 is currently live under legacy listing name <em>MacTap</em>; the TapDesk unified-relay update is rolling out next).</li>
@@ -70,7 +70,7 @@
         <li><strong>Local Network (iOS):</strong> When prompted on iPhone or iPad, allow <strong>Local Network</strong> access so TapDesk can discover your Mac automatically over Bonjour/mDNS.</li>
       </ol>
       <p style="margin-top: 10px;">
-        The Mac Companion v2.5.1 menu bar popover displays real-time status badges for Screen Recording, Accessibility, Screen Sharing, and AI Agent Cockpit, with one-click buttons to jump directly to the relevant System Settings pane.
+        The Mac Companion v2.5.2 menu bar popover displays real-time status badges for Screen Recording, Accessibility, Screen Sharing, and AI Agent Cockpit, with one-click buttons to jump directly to the relevant System Settings pane.
       </p>
     </article>
 
@@ -80,7 +80,7 @@
         On home or office Wi-Fi (or Tailscale <code class="inline-code">100.x</code>), TapDesk connects directly peer-to-peer with zero relay involvement. When you are away on cellular/5G, you have two zero-knowledge options:
       </p>
       <ul>
-        <li><strong>Built-in Global Edge Relay (Zero-Config, Zero-Account):</strong> Enabled by default in Mac Companion v2.5.1. It establishes an end-to-end encrypted <code class="inline-code">MT3E</code> tunnel (ephemeral Curve25519 + AES-256-GCM) so the relay only forwards opaque ciphertext—never your screen, keystrokes, or keys.</li>
+        <li><strong>Built-in Global Edge Relay (Zero-Config, Zero-Account):</strong> Enabled by default in Mac Companion v2.5.2. It establishes an end-to-end encrypted <code class="inline-code">MT3E</code> tunnel (ephemeral Curve25519 + AES-256-GCM) so the relay only forwards opaque ciphertext—never your screen, keystrokes, or keys.</li>
         <li><strong>Self-Host Your Own MIT Open-Source Relay ($0 Cloudflare Workers or Docker):</strong> Audit or run the full <code class="inline-code">tapdesk-relay</code> server yourself under the MIT License with zero vendor lock-in.</li>
       </ul>
       <div class="code-box" style="margin-top: 12px;">
