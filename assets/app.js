@@ -1,6 +1,6 @@
 (function () {
   /* Single Waitlist & Zero-Cookie Funnel Endpoint (updated in 1 shot by scripts/switch-custom-domain.sh) */
-  var WAITLIST_API_BASE = "https://tapdesk-waitlist.oldphoto-cloudflare.workers.dev";
+  var WAITLIST_API_BASE = "";
   var STORAGE_KEY = "tapdesk-theme";
   var root = document.documentElement;
 
@@ -91,7 +91,7 @@
       label = "Detected HarmonyOS · v1.0.0 LIVE on Huawei AppGallery";
     } else if (detectedPlatform !== "mac") {
       targetKey = "mac";
-      label = "Start with Apple Notarized Mac Companion v2.5.2 + Mobile Client";
+      label = "Start with Apple Notarized Mac Companion v2.5.4 + Mobile Client";
     }
 
     if (note) {
