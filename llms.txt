@@ -11,10 +11,12 @@
 - iOS + Apple Watch + Live Activity (v2.9.2 Public TestFlight — clean Global Edge + Custom Self-Hosted Relay, zero China Mainland preset; App Store coming soon): https://testflight.apple.com/join/YtPqT7DB
 - Android (v1.1.0 LIVE on Google Play — 178 regions under TapDesk branding with unified global edge relay; v2.0.0 with Agent Cockpit & Win11 Beta rolling out next): https://play.google.com/store/search?q=TapDesk&c=apps
 - HarmonyOS NEXT (v1.0.0 LIVE on Huawei AppGallery — 199 regions ex-CN/US; v2.0.0 TapDesk upgrade in Huawei review): https://appgallery.huawei.com/app/C6917624902782508143
-- Windows Companion v1.1.0 (Experimental · Unsigned User-Mode · Windows 10/11 real-hardware verification pending 0/15): https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.1.0-experimental
-  - amd64 (7,148,544 B): https://github.com/wangyanshang/tapdesk-relay/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-amd64.exe · mirror: https://github.com/wangyanshang/tapdesk/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-amd64.exe · SHA-256 e6e8d0cc21364a0616539dc066cf353f90a9779dc2e49ce7d4f155c3c7783891
-  - arm64 (6,575,104 B): https://github.com/wangyanshang/tapdesk-relay/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-arm64.exe · mirror: https://github.com/wangyanshang/tapdesk/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-arm64.exe · SHA-256 d31cead44735cc9fc16f078482d1d9ef1ce173e775082c466e3a8bd824d064aa
-  - SHA256SUMS.txt: https://github.com/wangyanshang/tapdesk-relay/releases/download/win-v1.1.0-experimental/SHA256SUMS.txt · mirror: https://github.com/wangyanshang/tapdesk/releases/download/win-v1.1.0-experimental/SHA256SUMS.txt
+- Windows Companion v1.1.2 (MIT Open Source · Unsigned User-Mode · SignPath Foundation free code signing pending): https://github.com/wangyanshang/tapdesk-windows/releases/tag/v1.1.2
+  - Source repository (MIT): https://github.com/wangyanshang/tapdesk-windows
+  - Code Signing Policy: https://github.com/wangyanshang/tapdesk-windows/blob/main/CODE_SIGNING_POLICY.md
+  - amd64 (7,193,600 B / 6.86 MiB): https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/TapDesk-Windows-1.1.2-amd64.exe · SHA-256 f9261a100445f071e1160fe405e1322aff0e24e02fad138c40c3441d15a6993e
+  - arm64 (6,617,600 B / 6.31 MiB): https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/TapDesk-Windows-1.1.2-arm64.exe · SHA-256 5c89e8a05c1e74fa331002cc1e10f2d2627a17527c42645322534b34822f778b
+  - SHA256SUMS.txt: https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/SHA256SUMS.txt
 - Open-Source Self-Hosted Relay (MIT, Go + $0 Cloudflare Workers): https://github.com/wangyanshang/tapdesk-relay
 - Security Architecture Whitepaper: https://wangyanshang.github.io/tapdesk/security/
 - Privacy Policy: https://wangyanshang.github.io/tapdesk/privacy/

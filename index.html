@@ -56,6 +56,7 @@
     ],
     "sameAs": [
       "https://github.com/wangyanshang/tapdesk-relay",
+      "https://github.com/wangyanshang/tapdesk-windows",
       "https://testflight.apple.com/join/YtPqT7DB",
       "https://play.google.com/store/search?q=TapDesk&c=apps",
       "https://appgallery.huawei.com/app/C6917624902782508143"
@@ -147,7 +148,7 @@
               <span class="platform-pill-dot dot-green" aria-hidden="true"></span>MIT Relay
             </a>
             <a class="platform-pill" data-track-event="cta_windows" href="#windows">
-              <span class="platform-pill-dot dot-amber" aria-hidden="true"></span>Windows Preview
+              <span class="platform-pill-dot dot-amber" aria-hidden="true"></span>Windows v1.1.2 (MIT)
             </a>
           </div>
 
@@ -627,28 +628,37 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
       </div>
     </section>
 
-    <!-- Dedicated Windows Experimental Section -->
+    <!-- Dedicated Windows Companion Section -->
     <section class="section" id="windows">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Windows Companion &middot; Experimental / Unsigned User-Mode</div>
-          <h2>Windows 10/11 Companion (<code class="inline-code">win-v1.1.0-experimental</code>)</h2>
+          <div class="section-kicker">Windows Companion &middot; v1.1.2 &middot; MIT Open Source</div>
+          <h2>Windows 10/11 Companion (<code class="inline-code">v1.1.2</code>)</h2>
           <p class="section-sub">
-            An experimental standalone pure-Go (<code class="inline-code">CGO_ENABLED=0</code>) companion for Windows 10/11 (amd64 &amp; ARM64) embeds the <code class="inline-code">ade.v1</code> Agent Cockpit for early testers who want to try the same zero-knowledge pairing &amp; relay protocol on Windows.
+            A standalone pure-Go (<code class="inline-code">CGO_ENABLED=0</code>), MIT-licensed user-mode companion for Windows 10/11 (amd64 &amp; ARM64), built from source on GitHub-hosted <code class="inline-code">windows-latest</code> runners with the embedded <code class="inline-code">ade.v1</code> Agent Cockpit, 30-second high-risk command guard, and Scheme C <code class="inline-code">windows.focus</code>.
           </p>
         </div>
 
         <article class="card card-amber">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
-            <span class="badge badge-amber">Experimental &middot; Unsigned User-Mode &middot; Windows 10/11 real-hardware verification pending (0/15)</span>
-            <a class="btn btn-amber" data-track-event="cta_windows" href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.1.0-experimental" target="_blank" rel="noopener noreferrer">
-              View GitHub Pre-Release (win-v1.1.0-experimental) &rarr;
-            </a>
+            <span class="badge badge-amber">v1.1.2 &middot; MIT Open Source &middot; Unsigned User-Mode (SignPath Signing Pending)</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              <a class="btn btn-amber" data-track-event="cta_windows" href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/TapDesk-Windows-1.1.2-amd64.exe">
+                Download Windows x64 (.exe) &middot; v1.1.2
+              </a>
+              <a class="btn btn-secondary" data-track-event="cta_windows" href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/TapDesk-Windows-1.1.2-arm64.exe">
+                ARM64 (.exe)
+              </a>
+              <a class="btn btn-subtle" data-track-event="cta_windows" href="https://github.com/wangyanshang/tapdesk-windows/releases/tag/v1.1.2" target="_blank" rel="noopener noreferrer">
+                Release v1.1.2 &rarr;
+              </a>
+            </div>
           </div>
 
           <div class="status-callout status-callout-amber" style="margin-bottom: 16px;">
             <div>
-              <strong>Honest SmartScreen &amp; Verification Notice:</strong> This experimental preview is <strong>unsigned user-mode software</strong>, so Windows Defender SmartScreen may show an "Unknown publisher" warning on launch. Real physical Windows 10/11 hardware verification is still pending (0/15); unit tests, pure-Go cross-compilation, and live relay E2E are not a substitute for real hardware. The build embeds <code class="inline-code">ade.v1</code> Agent Cockpit, a 30-second high-risk command guard, and Scheme C <code class="inline-code">windows.focus</code>.
+              <strong>2-Step Windows SmartScreen Guide:</strong> If Windows Defender shows "Windows protected your PC", click <strong>1. More info</strong> &rarr; <strong>2. Run anyway</strong>.<br>
+              <strong>Open-Source MIT &amp; Code Signing Status:</strong> Built transparently from <a href="https://github.com/wangyanshang/tapdesk-windows" target="_blank" rel="noopener noreferrer"><strong>wangyanshang/tapdesk-windows</strong></a> (MIT License) on GitHub Actions <code class="inline-code">windows-latest</code>; free open-source code signing via <strong>SignPath Foundation</strong> is pending approval (<a href="https://github.com/wangyanshang/tapdesk-windows/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">Code Signing Policy</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a>).
             </div>
           </div>
 
@@ -656,19 +666,21 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
             <div>
               <h3 style="font-size: 0.98rem;">Windows x64 (amd64)</h3>
               <p style="font-size: 0.86rem; margin-bottom: 8px;">
-                <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-amd64.exe"><strong>TapDesk-Windows-1.1.0-amd64.exe</strong></a> &middot; 7,148,544 B (6.82 MiB) &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-amd64.exe">mirror</a>
+                <a href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/TapDesk-Windows-1.1.2-amd64.exe"><strong>TapDesk-Windows-1.1.2-amd64.exe</strong></a> &middot; 7,193,600 B (6.86 MiB)
               </p>
-              <p style="font-size: 0.8rem;">SHA-256: <code class="inline-code">e6e8d0cc21364a0616539dc066cf353f90a9779dc2e49ce7d4f155c3c7783891</code></p>
+              <p style="font-size: 0.8rem;">SHA-256: <code class="inline-code">f9261a100445f071e1160fe405e1322aff0e24e02fad138c40c3441d15a6993e</code></p>
             </div>
             <div>
               <h3 style="font-size: 0.98rem;">Windows ARM64</h3>
               <p style="font-size: 0.86rem; margin-bottom: 8px;">
-                <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-arm64.exe"><strong>TapDesk-Windows-1.1.0-arm64.exe</strong></a> &middot; 6,575,104 B (6.27 MiB) &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/win-v1.1.0-experimental/TapDesk-Windows-1.1.0-arm64.exe">mirror</a>
+                <a href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/TapDesk-Windows-1.1.2-arm64.exe"><strong>TapDesk-Windows-1.1.2-arm64.exe</strong></a> &middot; 6,617,600 B (6.31 MiB)
               </p>
-              <p style="font-size: 0.8rem;">SHA-256: <code class="inline-code">d31cead44735cc9fc16f078482d1d9ef1ce173e775082c466e3a8bd824d064aa</code></p>
+              <p style="font-size: 0.8rem;">SHA-256: <code class="inline-code">5c89e8a05c1e74fa331002cc1e10f2d2627a17527c42645322534b34822f778b</code></p>
             </div>
           </div>
-          <p style="font-size: 0.8rem; margin-top: 14px;">Integrity manifest: <a href="https://github.com/wangyanshang/tapdesk-relay/releases/download/win-v1.1.0-experimental/SHA256SUMS.txt">SHA256SUMS.txt</a> &middot; <a href="https://github.com/wangyanshang/tapdesk/releases/download/win-v1.1.0-experimental/SHA256SUMS.txt">mirror</a></p>
+          <p style="font-size: 0.8rem; margin-top: 14px;">
+            Integrity &amp; provenance: <a href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-windows" target="_blank" rel="noopener noreferrer">MIT Source Repo</a> &middot; <a href="https://github.com/wangyanshang/tapdesk-windows/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">Code Signing Policy</a>
+          </p>
         </article>
       </div>
     </section>
@@ -751,9 +763,9 @@ cd .. &amp;&amp; docker compose up -d</code></pre>
           </details>
 
           <details class="faq-item">
-            <summary>6. Why is the Windows Companion labeled Experimental / Unsigned Preview?</summary>
+            <summary>6. Why does Windows SmartScreen appear on the Windows Companion?</summary>
             <div class="faq-body">
-              <p>The Windows 10/11 pure-Go (<code class="inline-code">CGO_ENABLED=0</code>) companion (<a href="https://github.com/wangyanshang/tapdesk-relay/releases/tag/win-v1.1.0-experimental" target="_blank" rel="noopener noreferrer">win-v1.1.0-experimental</a>) embeds <code class="inline-code">ade.v1</code> Agent Cockpit and compiles for amd64 &amp; arm64. It is unsigned user-mode software, includes a 30-second high-risk command guard and Scheme C <code class="inline-code">windows.focus</code>, and is still awaiting physical Windows 10/11 hardware verification (0/15).</p>
+              <p>The Windows 10/11 pure-Go (<code class="inline-code">CGO_ENABLED=0</code>) companion (<a href="https://github.com/wangyanshang/tapdesk-windows/releases/tag/v1.1.2" target="_blank" rel="noopener noreferrer">v1.1.2</a>) is MIT open-source (<a href="https://github.com/wangyanshang/tapdesk-windows" target="_blank" rel="noopener noreferrer">wangyanshang/tapdesk-windows</a>) and built transparently on GitHub Actions <code class="inline-code">windows-latest</code> runners. While free open-source code signing from SignPath Foundation is pending approval (<a href="https://github.com/wangyanshang/tapdesk-windows/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">Code Signing Policy</a>), Windows SmartScreen may show an "Unknown publisher" notice: click <strong>More info</strong> &rarr; <strong>Run anyway</strong>, and verify checksums against <a href="https://github.com/wangyanshang/tapdesk-windows/releases/download/v1.1.2/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt</a>.</p>
             </div>
           </details>
         </div>
