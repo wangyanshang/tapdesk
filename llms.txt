@@ -8,9 +8,9 @@
 - Mac Companion v2.5.4 Mirror DMG: https://github.com/wangyanshang/tapdesk/releases/download/mac-v2.5.4/TapDesk-Mac-2.5.4.dmg
 - Mac v2.5.4 SHA-256 Checksum: 7b489f9a23e710e4de66f7b595caf830f2a98af912c7c77618f974abf6c4dcb5
 - Mac v2.5.4 Release Notes: https://github.com/wangyanshang/tapdesk-relay/releases/tag/mac-v2.5.4
-- iOS + Apple Watch + Live Activity (v2.9.2 Public TestFlight — clean Global Edge + Custom Self-Hosted Relay, zero China Mainland preset; App Store coming soon): https://testflight.apple.com/join/YtPqT7DB
-- Android (v1.1.0 LIVE on Google Play — 178 regions under TapDesk branding with unified global edge relay; v2.0.0 with Agent Cockpit & Win11 Beta rolling out next): https://play.google.com/store/search?q=TapDesk&c=apps
-- HarmonyOS NEXT (v1.0.0 LIVE on Huawei AppGallery — 199 regions ex-CN/US; v2.0.0 TapDesk upgrade in Huawei review): https://appgallery.huawei.com/app/C6917624902782508143
+- iOS + Apple Watch + Live Activity (v2.9.7 Public TestFlight LIVE; App Store coming soon): https://testflight.apple.com/join/YtPqT7DB
+- Android (v2.1.0 LIVE 100% on Google Play — 178 regions): https://play.google.com/store/apps/details?id=cn.mailezhi.mactap
+- HarmonyOS NEXT (v2.0.0 LIVE on Huawei AppGallery — 199 regions ex-CN/US): https://appgallery.huawei.com/app/C6917624902782508143
 - Windows Companion v1.1.2 (MIT Open Source · Unsigned User-Mode · SignPath Foundation free code signing pending): https://github.com/wangyanshang/tapdesk-windows/releases/tag/v1.1.2
   - Source repository (MIT): https://github.com/wangyanshang/tapdesk-windows
   - Code Signing Policy: https://github.com/wangyanshang/tapdesk-windows/blob/main/CODE_SIGNING_POLICY.md

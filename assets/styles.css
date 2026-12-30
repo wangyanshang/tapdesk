@@ -1310,6 +1310,87 @@ th.col-tapdesk {
   gap: 10px;
 }
 
+/* Release History (Bottom Section) */
+.section-release-history {
+  border-top: 1px solid var(--border);
+}
+
+.changelog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.changelog-item {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: start;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.changelog-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.changelog-meta .badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.35;
+  box-sizing: border-box;
+}
+
+.changelog-date {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.changelog-body {
+  min-width: 0;
+}
+
+.changelog-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text);
+}
+
+.changelog-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .changelog-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
+  .changelog-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+}
+
 /* Doc Pages */
 .doc-hero {
   padding: 48px 0 26px;

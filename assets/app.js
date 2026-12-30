@@ -82,13 +82,13 @@
     var label = "Recommended for macOS · Apple Notarized Universal DMG";
     if (detectedPlatform === "ios") {
       targetKey = "ios";
-      label = "Detected iPhone / iPad · Join iOS + Watch v2.9.2 Public TestFlight";
+      label = "Detected iPhone / iPad · Join iOS + Watch v2.9.7 Public TestFlight";
     } else if (detectedPlatform === "android") {
       targetKey = "android";
-      label = "Detected Android · TapDesk v1.1.0 LIVE on Google Play (178 regions)";
+      label = "Detected Android · TapDesk v2.1.0 LIVE on Google Play (178 regions)";
     } else if (detectedPlatform === "harmonyos") {
       targetKey = "harmony";
-      label = "Detected HarmonyOS · v1.0.0 LIVE on Huawei AppGallery";
+      label = "Detected HarmonyOS · v2.0.0 LIVE on Huawei AppGallery";
     } else if (detectedPlatform !== "mac") {
       targetKey = "mac";
       label = "Start with Apple Notarized Mac Companion v2.5.4 + Mobile Client";
