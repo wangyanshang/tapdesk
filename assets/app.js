@@ -91,7 +91,7 @@
       label = "Detected HarmonyOS · v2.0.0 LIVE on Huawei AppGallery";
     } else if (detectedPlatform !== "mac") {
       targetKey = "mac";
-      label = "Start with Apple Notarized Mac Companion v2.5.4 + Mobile Client";
+      label = "Start with Apple Notarized Mac Companion v2.5.5 + Mobile Client";
     }
 
     if (note) {

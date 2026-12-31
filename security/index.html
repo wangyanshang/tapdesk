@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Zero-Knowledge Security Whitepaper — TapDesk</title>
-  <meta name="description" content="TapDesk MT3E and MTP2 cryptographic whitepaper: ephemeral Curve25519 ECDH, HKDF-SHA256, AES-256-GCM zero-knowledge ciphertext forwarding, Apple Notarized Mac v2.5.4, and open-source MIT relay verification.">
+  <meta name="description" content="TapDesk MT3E and MTP2 cryptographic whitepaper: ephemeral Curve25519 ECDH, HKDF-SHA256, AES-256-GCM zero-knowledge ciphertext forwarding, Apple Notarized Mac v2.5.5, and open-source MIT relay verification.">
   <link rel="canonical" href="https://wangyanshang.github.io/tapdesk/security/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../assets/styles.css">
@@ -39,7 +39,7 @@
     <div class="container-narrow">
       <a class="back-link" href="../">&larr; Back to TapDesk</a>
       <h1>Zero-Knowledge Security Whitepaper</h1>
-      <p class="doc-meta">Protocol: MT3E &amp; MTP2 (Relay Protocol v3.0.0) &middot; Mac Companion v2.5.4 (Apple Notarized) &middot; Open-Source Relay: <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">github.com/wangyanshang/tapdesk-relay</a></p>
+      <p class="doc-meta">Protocol: MT3E &amp; MTP2 (Relay Protocol v3.0.0) &middot; Mac Companion v2.5.5 (Apple Notarized) &middot; Open-Source Relay: <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">github.com/wangyanshang/tapdesk-relay</a></p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@
       <ul>
         <li><strong>Local Direct First:</strong> On local Wi-Fi or Tailscale, traffic flows directly between your phone/watch and Mac with zero relay involvement.</li>
         <li><strong>Zero-Knowledge 5G Relay:</strong> When traversing NAT over cellular/5G, <code class="inline-code">tapdesk-relay</code> acts strictly as a stateless RAM-only WebSocket rendezvous and binary ciphertext forwarder.</li>
-        <li><strong>Verifiable Code &amp; Signed Binaries:</strong> Both the Go relay server and Cloudflare Workers Durable Objects implementation are published under the MIT License at <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">wangyanshang/tapdesk-relay</a>. Mac Companion v2.5.4 is Apple Developer ID signed and notarized (SHA-256: <code class="inline-code">7b489f9a23e710e4de66f7b595caf830f2a98af912c7c77618f974abf6c4dcb5</code>).</li>
+        <li><strong>Verifiable Code &amp; Signed Binaries:</strong> Both the Go relay server and Cloudflare Workers Durable Objects implementation are published under the MIT License at <a href="https://github.com/wangyanshang/tapdesk-relay" target="_blank" rel="noopener noreferrer">wangyanshang/tapdesk-relay</a>. Mac Companion v2.5.5 is Apple Developer ID signed and notarized (SHA-256: <code class="inline-code">71feb3efde059fbafa2a40f56b15e18c557da2e1cfcd33ae10ae82f2081b17e1</code>).</li>
       </ul>
     </article>
 
